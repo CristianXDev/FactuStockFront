@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel de control de FactuStock. Gestiona inventario, facturación POS, clientes, ingresos y equipo desde un solo lugar." />
+  <title>Panel de Control — FactuStock</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%230a0a0a'/%3E%3Crect x='7' y='7' width='10' height='3' fill='%23ffffff'/%3E%3Crect x='7' y='13' width='6' height='3' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Shared FactuStock Design System & Dashboard Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+
+  <!-- Early theme hydration to prevent flash (defaults to light mode) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('factustock-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body class="fs-dash-body">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fs-sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="fs-dash-shell" id="dashShell">
+
+    <!-- =========================
+         LEFT SIDEBAR
+    ========================== -->
+    <aside id="dashSidebar" class="fs-sidebar" aria-label="Menú lateral de FactuStock">
+      <!-- Brand Header + Collapse Toggle -->
+      <div class="fs-sidebar-header">
+        <a href="index.html" class="fs-brand d-flex align-items-center gap-2 text-decoration-none">
+          <span class="fs-logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.2" />
+              <rect x="7" y="7" width="10" height="3" fill="currentColor" />
+              <rect x="7" y="13" width="6" height="3" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="fw-bold tracking-tight fs-sidebar-label">FactuStock</span>
+        </a>
+        <button type="button" id="sidebarCollapseBtn" class="fs-sidebar-collapse-btn d-none d-lg-inline-flex" aria-label="Contraer menú lateral" title="Contraer / Expandir">
+          <i class="bi bi-arrow-left-circle"></i>
+        </button>
+        <button type="button" id="sidebarCloseBtn" class="fs-sidebar-collapse-btn d-lg-none" aria-label="Cerrar menú lateral">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav class="fs-sidebar-nav" aria-label="Navegación principal">
+        <ul class="fs-sidebar-menu">
+          <li>
+            <a href="#resumen" class="fs-sidebar-link active" data-section="Resumen">
+              <i class="bi bi-house-door"></i>
+              <span class="fs-sidebar-label">Inicio</span>
+            </a>
+          </li>
+          <li>
+            <a href="#clientes" class="fs-sidebar-link" data-section="Clientes">
+              <i class="bi bi-people"></i>
+              <span class="fs-sidebar-label">Clientes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#inventario" class="fs-sidebar-link" data-section="Inventario">
+              <i class="bi bi-box-seam"></i>
+              <span class="fs-sidebar-label">Inventario</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pos" class="fs-sidebar-link" data-section="Punto de Venta">
+              <i class="bi bi-shop"></i>
+              <span class="fs-sidebar-label">Punto de venta</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="fs-sidebar-divider"></div>
+        <div class="fs-sidebar-group-title fs-sidebar-label">Herramientas</div>
+
+        <ul class="fs-sidebar-menu">
+          <li>
+            <a href="#facturas" class="fs-sidebar-link" data-section="Facturas">
+              <i class="bi bi-receipt"></i>
+              <span class="fs-sidebar-label">Facturas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#proveedores" class="fs-sidebar-link" data-section="Proveedores">
+              <i class="bi bi-truck"></i>
+              <span class="fs-sidebar-label">Proveedores</span>
+            </a>
+          </li>
+          <li>
+            <a href="#balance" class="fs-sidebar-link" data-section="Balance">
+              <i class="bi bi-currency-dollar"></i>
+              <span class="fs-sidebar-label">Caja y balance</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contabilidad" class="fs-sidebar-link" data-section="Contabilidad">
+              <i class="bi bi-graph-up"></i>
+              <span class="fs-sidebar-label">Contabilidad</span>
+            </a>
+          </li>
+          <li>
+            <a href="#impuestos" class="fs-sidebar-link" data-section="Impuestos">
+              <i class="bi bi-file-earmark-text"></i>
+              <span class="fs-sidebar-label">Impuestos</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Bottom Administration Section -->
+      <div class="fs-sidebar-footer">
+        <div class="fs-sidebar-divider mt-0"></div>
+        <div class="fs-sidebar-group-title fs-sidebar-label">Administración</div>
+        <ul class="fs-sidebar-menu">
+          <li>
+            <a href="#soporte" class="fs-sidebar-link" data-section="Soporte">
+              <i class="bi bi-headset"></i>
+              <span class="fs-sidebar-label">Soporte</span>
+            </a>
+          </li>
+          <li>
+            <a href="#perfil" class="fs-sidebar-link" data-section="Perfil">
+              <span class="fs-sidebar-avatar" aria-hidden="true">CR</span>
+              <span class="fs-sidebar-label">Cristian</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="fs-sidebar-link">
+              <i class="bi bi-box-arrow-left"></i>
+              <span class="fs-sidebar-label">Cerrar sesión</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- =========================
+         MAIN WORKSPACE
+    ========================== -->
+    <div class="fs-dash-main">
+
+      <!-- TOP NAVBAR WITH DROPDOWN MENUS -->
+      <header class="fs-dash-navbar">
+        <div class="fs-dash-nav-left">
+          <button type="button" id="mobileMenuBtn" class="btn fs-btn-icon d-lg-none flex-shrink-0" aria-label="Abrir menú lateral">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div class="fs-dash-greeting">
+            <h1 class="fs-dash-title mb-0">Hola, Cristian</h1>
+            <p class="fs-dash-subtitle mb-0">Resumen operativo de tu comercio hoy</p>
+          </div>
+        </div>
+
+        <!-- Global Search -->
+        <div class="fs-dash-search d-none d-md-flex">
+          <i class="bi bi-search fs-dash-search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="globalSearch"
+            class="fs-dash-search-input"
+            placeholder="Buscar facturas, clientes o productos..."
+            aria-label="Buscar en el panel"
+          />
+        </div>
+
+        <!-- Right Navbar Dropdown Controls -->
+        <div class="fs-dash-nav-actions">
+          <!-- Branch / Warehouse Dropdown -->
+          <div class="dropdown d-none d-xxl-block">
+            <button
+              class="btn fs-nav-dd-btn dropdown-toggle"
+              type="button"
+              id="branchDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-building me-1"></i>
+              <span id="currentBranchLabel">Sucursal Principal</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end fs-dropdown-menu" aria-labelledby="branchDropdown">
+              <li class="dropdown-header fs-dropdown-header">Cambiar sucursal</li>
+              <li>
+                <button class="dropdown-item fs-dropdown-item active" type="button" data-branch="Sucursal Principal">
+                  <i class="bi bi-check2 me-2"></i>Sucursal Principal
+                </button>
+              </li>
+              <li>
+                <button class="dropdown-item fs-dropdown-item" type="button" data-branch="Tienda Centro">
+                  <i class="bi bi-check2 me-2 opacity-0"></i>Tienda Centro
+                </button>
+              </li>
+              <li>
+                <button class="dropdown-item fs-dropdown-item" type="button" data-branch="Almacén Norte">
+                  <i class="bi bi-check2 me-2 opacity-0"></i>Almacén Norte
+                </button>
+              </li>
+              <li><hr class="dropdown-divider fs-dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item fs-dropdown-item" href="#sucursales" data-toast="Gestión de sucursales">
+                  <i class="bi bi-gear me-2"></i>Administrar sucursales
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Quick Create Dropdown -->
+          <div class="dropdown">
+            <button
+              class="btn fs-btn fs-btn-primary fs-btn-sm-nav dropdown-toggle"
+              type="button"
+              id="quickCreateDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-plus-lg"></i>
+              <span class="d-none d-sm-inline ms-1">Nuevo</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end fs-dropdown-menu" aria-labelledby="quickCreateDropdown">
+              <li class="dropdown-header fs-dropdown-header">Crear registro</li>
+              <li>
+                <button class="dropdown-item fs-dropdown-item" type="button" data-toast="Nueva factura lista para emitir">
+                  <i class="bi bi-receipt me-2"></i>Nueva factura
+                </button>
+              </li>
+              <li>
+                <button class="dropdown-item fs-dropdown-item" type="button" data-toast="Abriendo terminal POS">
+                  <i class="bi bi-cart-plus me-2"></i>Venta rápida POS
+                </button>
+              </li>
+              <li>
+                <button class="dropdown-item fs-dropdown-item" type="button" data-toast="Formulario de nuevo producto">
+                  <i class="bi bi-box-seam me-2"></i>Nuevo producto
+                </button>
+              </li>
+              <li>
+                <button class="dropdown-item fs-dropdown-item" type="button" data-toast="Formulario de nuevo cliente">
+                  <i class="bi bi-person-plus me-2"></i>Nuevo cliente
+                </button>
+              </li>
+              <li><hr class="dropdown-divider fs-dropdown-divider" /></li>
+              <li>
+                <button class="dropdown-item fs-dropdown-item" type="button" data-toast="Generando reporte en PDF">
+                  <i class="bi bi-file-earmark-arrow-down me-2"></i>Exportar reporte
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Notifications Dropdown -->
+          <div class="dropdown">
+            <button
+              class="btn fs-btn-icon position-relative"
+              type="button"
+              id="notifDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Notificaciones"
+              title="Notificaciones"
+            >
+              <i class="bi bi-bell"></i>
+              <span class="fs-notif-dot" aria-hidden="true"></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end fs-dropdown-menu fs-notif-menu" aria-labelledby="notifDropdown">
+              <div class="fs-notif-header">
+                <span class="fw-semibold">Notificaciones</span>
+                <button type="button" class="fs-notif-mark" id="markNotifsRead">Marcar leídas</button>
+              </div>
+              <div class="fs-notif-list">
+                <a href="#inventario" class="fs-notif-item" data-toast="Revisando alerta de stock bajo">
+                  <span class="fs-notif-icon"><i class="bi bi-exclamation-triangle"></i></span>
+                  <div>
+                    <div class="fs-notif-title">Stock bajo: Teclado Mecánico Pro</div>
+                    <div class="fs-notif-time">Hace 12 min · 4 unidades restantes</div>
+                  </div>
+                </a>
+                <a href="#facturas" class="fs-notif-item" data-toast="Abriendo factura #FAC-1042">
+                  <span class="fs-notif-icon"><i class="bi bi-check2-circle"></i></span>
+                  <div>
+                    <div class="fs-notif-title">Factura #FAC-1042 cobrada</div>
+                    <div class="fs-notif-time">Hace 48 min · $1,240.00</div>
+                  </div>
+                </a>
+                <a href="#clientes" class="fs-notif-item" data-toast="Abriendo perfil de cliente">
+                  <span class="fs-notif-icon"><i class="bi bi-person-check"></i></span>
+                  <div>
+                    <div class="fs-notif-title">Nuevo cliente registrado</div>
+                    <div class="fs-notif-time">Hace 2 h · Distribuidora Vega</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme Toggle (Synced with index.html) -->
+          <button
+            type="button"
+            class="btn fs-btn-icon theme-toggle-btn"
+            aria-label="Cambiar modo claro u oscuro"
+            title="Cambiar tema"
+          >
+            <i class="bi bi-moon-fill theme-icon-moon"></i>
+            <i class="bi bi-sun-fill theme-icon-sun"></i>
+          </button>
+
+          <!-- User Profile Dropdown -->
+          <div class="dropdown">
+            <button
+              class="btn fs-profile-dd-btn dropdown-toggle"
+              type="button"
+              id="profileDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Menú de usuario"
+            >
+              <span class="fs-avatar-circle" aria-hidden="true">CR</span>
+              <span class="d-none d-lg-inline fw-medium">Cristian</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end fs-dropdown-menu" aria-labelledby="profileDropdown">
+              <li class="px-3 py-2">
+                <div class="fw-semibold fs-profile-name">Cristian R.</div>
+                <div class="fs-profile-email">admin@factustock.com</div>
+              </li>
+              <li><hr class="dropdown-divider fs-dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item fs-dropdown-item" href="#perfil" data-toast="Abriendo configuración de cuenta">
+                  <i class="bi bi-person me-2"></i>Mi perfil
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item fs-dropdown-item" href="#configuracion" data-toast="Abriendo ajustes de la tienda">
+                  <i class="bi bi-sliders me-2"></i>Configuración
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item fs-dropdown-item" href="index.html">
+                  <i class="bi bi-globe me-2"></i>Ir al sitio principal
+                </a>
+              </li>
+              <li><hr class="dropdown-divider fs-dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item fs-dropdown-item" href="index.html">
+                  <i class="bi bi-box-arrow-left me-2"></i>Cerrar sesión
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Search Bar -->
+      <div class="d-md-none px-3 pb-3">
+        <div class="fs-dash-search w-100">
+          <i class="bi bi-search fs-dash-search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="globalSearchMobile"
+            class="fs-dash-search-input"
+            placeholder="Buscar facturas, clientes o productos..."
+            aria-label="Buscar en el panel móvil"
+          />
+        </div>
+      </div>
+
+      <!-- DASHBOARD CONTENT -->
+      <main class="fs-dash-content" id="resumen">
+
+        <!-- ROW 1: 4 KPI METRIC CARDS -->
+        <section class="row g-3 mb-4" aria-label="Indicadores clave">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="fs-kpi-card">
+              <div class="fs-kpi-top">
+                <span class="fs-kpi-icon" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
+                <span class="fs-kpi-label">Total de productos</span>
+              </div>
+              <div class="fs-kpi-bottom">
+                <span class="fs-kpi-value">1,248</span>
+                <span class="fs-kpi-trend fs-trend-up">+12.4%</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="fs-kpi-card">
+              <div class="fs-kpi-top">
+                <span class="fs-kpi-icon" aria-hidden="true"><i class="bi bi-receipt"></i></span>
+                <span class="fs-kpi-label">Facturas emitidas</span>
+              </div>
+              <div class="fs-kpi-bottom">
+                <span class="fs-kpi-value">412</span>
+                <span class="fs-kpi-trend fs-trend-up">+16.4%</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="fs-kpi-card">
+              <div class="fs-kpi-top">
+                <span class="fs-kpi-icon" aria-hidden="true"><i class="bi bi-currency-dollar"></i></span>
+                <span class="fs-kpi-label">Ingresos del mes</span>
+              </div>
+              <div class="fs-kpi-bottom">
+                <span class="fs-kpi-value">$24,850</span>
+                <span class="fs-kpi-trend fs-trend-up">+12.8%</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="fs-kpi-card">
+              <div class="fs-kpi-top">
+                <span class="fs-kpi-icon" aria-hidden="true"><i class="bi bi-exclamation-circle"></i></span>
+                <span class="fs-kpi-label">Alertas de stock</span>
+              </div>
+              <div class="fs-kpi-bottom">
+                <span class="fs-kpi-value">14</span>
+                <span class="fs-kpi-trend fs-trend-down">-4.8%</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ROW 2: REVENUE CHART + QUICK ACTIONS -->
+        <section class="row g-3 mb-4">
+          <!-- Chart Card -->
+          <div class="col-12 col-xl-8">
+            <div class="fs-card h-100">
+              <div class="fs-card-header">
+                <div>
+                  <h2 class="fs-card-title mb-2">Ingresos en el tiempo</h2>
+                  <div class="fs-chart-legend">
+                    <span class="fs-legend-item">
+                      <span class="fs-legend-dot fs-dot-primary"></span>
+                      Facturado
+                    </span>
+                    <span class="fs-legend-item">
+                      <span class="fs-legend-dot fs-dot-secondary"></span>
+                      Proyectado
+                    </span>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="dropdown">
+                    <button
+                      class="btn fs-period-btn dropdown-toggle"
+                      type="button"
+                      id="chartPeriodBtn"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <span id="chartPeriodLabel">Mensual</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end fs-dropdown-menu" aria-labelledby="chartPeriodBtn">
+                      <li><button class="dropdown-item fs-dropdown-item active" type="button" data-period="monthly">Mensual</button></li>
+                      <li><button class="dropdown-item fs-dropdown-item" type="button" data-period="quarterly">Trimestral</button></li>
+                      <li><button class="dropdown-item fs-dropdown-item" type="button" data-period="yearly">Anual</button></li>
+                    </ul>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn fs-btn-icon fs-export-btn"
+                    title="Exportar gráfico"
+                    aria-label="Exportar gráfico"
+                    data-toast="Exportando resumen de ingresos (CSV)"
+                  >
+                    <i class="bi bi-upload"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Monochrome Interactive Bar Chart -->
+              <div class="fs-chart-wrap" role="img" aria-label="Gráfico de barras de ingresos">
+                <div class="fs-chart-grid" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="fs-chart-bars" id="revenueChartBars">
+                  <!-- Rendered dynamically by js/dashboard.js -->
+                </div>
+                <div class="fs-chart-tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions 2x3 Grid -->
+          <div class="col-12 col-xl-4">
+            <div class="fs-actions-grid h-100">
+              <button type="button" class="fs-action-card" data-toast="Emitir nueva factura">
+                <span class="fs-action-icon" aria-hidden="true"><i class="bi bi-receipt"></i></span>
+                <span class="fs-action-label">Emitir factura</span>
+              </button>
+              <button type="button" class="fs-action-card" data-toast="Iniciando punto de venta POS">
+                <span class="fs-action-icon" aria-hidden="true"><i class="bi bi-cart-check"></i></span>
+                <span class="fs-action-label">Venta rápida POS</span>
+              </button>
+              <button type="button" class="fs-action-card" data-toast="Agregar nuevo producto al inventario">
+                <span class="fs-action-icon" aria-hidden="true"><i class="bi bi-plus-square"></i></span>
+                <span class="fs-action-label">Agregar producto</span>
+              </button>
+              <button type="button" class="fs-action-card" data-toast="Registrar nuevo cliente">
+                <span class="fs-action-icon" aria-hidden="true"><i class="bi bi-person-plus"></i></span>
+                <span class="fs-action-label">Nuevo cliente</span>
+              </button>
+              <button type="button" class="fs-action-card" data-toast="Crear orden de compra a proveedor">
+                <span class="fs-action-icon" aria-hidden="true"><i class="bi bi-truck"></i></span>
+                <span class="fs-action-label">Orden de compra</span>
+              </button>
+              <button type="button" class="fs-action-card" data-toast="Generando reporte fiscal del período">
+                <span class="fs-action-icon" aria-hidden="true"><i class="bi bi-file-earmark-bar-graph"></i></span>
+                <span class="fs-action-label">Reporte fiscal</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 3: COLLAPSIBLE TABLES + TEAM CARD -->
+        <section class="row g-3" id="facturas">
+          <!-- Orders / Invoices Table Card -->
+          <div class="col-12 col-xl-8">
+            <div class="fs-card p-0 overflow-hidden">
+              <!-- Group 1: En proceso (Expanded) -->
+              <div class="fs-table-group">
+                <button
+                  type="button"
+                  class="fs-group-toggle"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#groupOngoing"
+                  aria-expanded="true"
+                  aria-controls="groupOngoing"
+                >
+                  <i class="bi bi-chevron-up fs-group-chevron"></i>
+                  <span class="fw-semibold">En proceso</span>
+                  <span class="fs-count-pill">4</span>
+                </button>
+
+                <div class="collapse show" id="groupOngoing">
+                  <div class="table-responsive">
+                    <table class="table fs-table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Factura / Operación</th>
+                          <th>Cliente</th>
+                          <th>Prioridad</th>
+                          <th>Vencimiento</th>
+                          <th>Responsables</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ongoingTableBody">
+                        <tr data-search="fac-1045 renovacion inventario tienda norte alta cristian ana">
+                          <td class="fs-cell-accent">
+                            <span class="fw-medium">FAC-1045 · Renovación de stock</span>
+                          </td>
+                          <td>
+                            <span class="fs-client-chip" title="Tienda Norte"><i class="bi bi-shop"></i></span>
+                          </td>
+                          <td><span class="fs-status-badge fs-badge-high">Alta</span></td>
+                          <td class="text-nowrap fs-table-date">26 Dic, 2026</td>
+                          <td>
+                            <div class="fs-avatar-stack">
+                              <span class="fs-mini-avatar">CR</span>
+                              <span class="fs-mini-avatar">AM</span>
+                              <span class="fs-mini-avatar">LP</span>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr data-search="fac-1044 lote monitores 27 comercial delta media luis">
+                          <td class="fs-cell-accent-mid">
+                            <span class="fw-medium">FAC-1044 · Lote monitores 27"</span>
+                          </td>
+                          <td>
+                            <span class="fs-client-chip" title="Comercial Delta"><i class="bi bi-building"></i></span>
+                          </td>
+                          <td><span class="fs-status-badge fs-badge-mid">Media</span></td>
+                          <td class="text-nowrap fs-table-date">28 Dic, 2026</td>
+                          <td>
+                            <div class="fs-avatar-stack">
+                              <span class="fs-mini-avatar">LP</span>
+                              <span class="fs-mini-avatar">CR</span>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr data-search="fac-1043 pedido accesorios pos distribuidora vega baja ana">
+                          <td class="fs-cell-accent-low">
+                            <span class="fw-medium">FAC-1043 · Accesorios POS</span>
+                          </td>
+                          <td>
+                            <span class="fs-client-chip" title="Distribuidora Vega"><i class="bi bi-truck"></i></span>
+                          </td>
+                          <td><span class="fs-status-badge fs-badge-low">Baja</span></td>
+                          <td class="text-nowrap fs-table-date">30 Dic, 2026</td>
+                          <td>
+                            <div class="fs-avatar-stack">
+                              <span class="fs-mini-avatar">AM</span>
+                              <span class="fs-mini-avatar">JR</span>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr data-search="fac-1041 reposicion teclados mercado central alta">
+                          <td class="fs-cell-accent">
+                            <span class="fw-medium">FAC-1041 · Reposición teclados</span>
+                          </td>
+                          <td>
+                            <span class="fs-client-chip" title="Mercado Central"><i class="bi bi-bag"></i></span>
+                          </td>
+                          <td><span class="fs-status-badge fs-badge-high">Alta</span></td>
+                          <td class="text-nowrap fs-table-date">02 Ene, 2027</td>
+                          <td>
+                            <div class="fs-avatar-stack">
+                              <span class="fs-mini-avatar">CR</span>
+                              <span class="fs-mini-avatar">JR</span>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group 2: En revisión (Collapsed by default) -->
+              <div class="fs-table-group border-top fs-border-color">
+                <button
+                  type="button"
+                  class="fs-group-toggle fs-group-toggle-alt collapsed"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#groupReview"
+                  aria-expanded="false"
+                  aria-controls="groupReview"
+                >
+                  <i class="bi bi-chevron-up fs-group-chevron"></i>
+                  <span class="fw-semibold">En revisión</span>
+                  <span class="fs-count-pill">3</span>
+                </button>
+
+                <div class="collapse" id="groupReview">
+                  <div class="table-responsive">
+                    <table class="table fs-table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Factura / Operación</th>
+                          <th>Cliente</th>
+                          <th>Prioridad</th>
+                          <th>Vencimiento</th>
+                          <th>Responsables</th>
+                        </tr>
+                      </thead>
+                      <tbody id="reviewTableBody">
+                        <tr data-search="fac-1039 auditoria fiscal diciembre media">
+                          <td class="fs-cell-accent-mid">
+                            <span class="fw-medium">FAC-1039 · Auditoría fiscal mensual</span>
+                          </td>
+                          <td>
+                            <span class="fs-client-chip" title="Sede Central"><i class="bi bi-file-earmark-text"></i></span>
+                          </td>
+                          <td><span class="fs-status-badge fs-badge-mid">Media</span></td>
+                          <td class="text-nowrap fs-table-date">22 Dic, 2026</td>
+                          <td>
+                            <div class="fs-avatar-stack">
+                              <span class="fs-mini-avatar">AM</span>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr data-search="fac-1038 devolucion parcial sucursal centro baja">
+                          <td class="fs-cell-accent-low">
+                            <span class="fw-medium">FAC-1038 · Nota de crédito parcial</span>
+                          </td>
+                          <td>
+                            <span class="fs-client-chip" title="Tienda Centro"><i class="bi bi-arrow-return-left"></i></span>
+                          </td>
+                          <td><span class="fs-status-badge fs-badge-low">Baja</span></td>
+                          <td class="text-nowrap fs-table-date">21 Dic, 2026</td>
+                          <td>
+                            <div class="fs-avatar-stack">
+                              <span class="fs-mini-avatar">LP</span>
+                              <span class="fs-mini-avatar">JR</span>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr data-search="fac-1037 cierre de caja anual alta">
+                          <td class="fs-cell-accent">
+                            <span class="fw-medium">FAC-1037 · Cierre de caja trimestral</span>
+                          </td>
+                          <td>
+                            <span class="fs-client-chip" title="Almacén Norte"><i class="bi bi-safe"></i></span>
+                          </td>
+                          <td><span class="fs-status-badge fs-badge-high">Alta</span></td>
+                          <td class="text-nowrap fs-table-date">20 Dic, 2026</td>
+                          <td>
+                            <div class="fs-avatar-stack">
+                              <span class="fs-mini-avatar">CR</span>
+                              <span class="fs-mini-avatar">AM</span>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div id="tableEmptyState" class="fs-empty-state d-none">
+                <i class="bi bi-search mb-2 fs-4"></i>
+                <p class="mb-0">No se encontraron registros para tu búsqueda.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Card -->
+          <div class="col-12 col-xl-4">
+            <div class="fs-card h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="fs-card-title mb-0">Mi equipo</h2>
+                <a href="#equipo" class="fs-link-muted" data-toast="Mostrando directorio completo del equipo">Ver todo</a>
+              </div>
+
+              <ul class="fs-team-list">
+                <li class="fs-team-item">
+                  <div class="d-flex align-items-center gap-3 min-w-0">
+                    <span class="fs-team-avatar" aria-hidden="true">AM</span>
+                    <div class="min-w-0">
+                      <div class="fs-team-name text-truncate">Ana Morales</div>
+                      <div class="fs-team-role text-truncate">Encargada de Inventario</div>
+                    </div>
+                  </div>
+                  <span class="fs-presence-badge fs-online">En línea</span>
+                </li>
+
+                <li class="fs-team-item">
+                  <div class="d-flex align-items-center gap-3 min-w-0">
+                    <span class="fs-team-avatar" aria-hidden="true">LP</span>
+                    <div class="min-w-0">
+                      <div class="fs-team-name text-truncate">Luis Paredes</div>
+                      <div class="fs-team-role text-truncate">Supervisor de Facturación</div>
+                    </div>
+                  </div>
+                  <span class="fs-presence-badge fs-idle">Ausente</span>
+                </li>
+
+                <li class="fs-team-item">
+                  <div class="d-flex align-items-center gap-3 min-w-0">
+                    <span class="fs-team-avatar" aria-hidden="true">JR</span>
+                    <div class="min-w-0">
+                      <div class="fs-team-name text-truncate">Jorge Rivas</div>
+                      <div class="fs-team-role text-truncate">Cajero POS Principal</div>
+                    </div>
+                  </div>
+                  <span class="fs-presence-badge fs-online">En línea</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Subtle Monochrome Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="dashToast" class="toast fs-toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check2-circle"></i>
+          <span id="dashToastText">Acción ejecutada</span>
+        </div>
+        <button type="button" class="btn-close me-2 m-auto fs-toast-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Dashboard Interactions -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
