@@ -13,7 +13,7 @@
 
 .fs-auth-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.6fr) minmax(0, 0.4fr);
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 0.45fr);
   min-height: 100vh;
   width: 100%;
 }
