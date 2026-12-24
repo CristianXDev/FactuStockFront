@@ -58,11 +58,28 @@
       </header>
 
       <main class="fs-auth-content">
-        <span class="fs-auth-badge">Empieza gratis hoy</span>
         <h1 class="fs-auth-title">Crea tu cuenta</h1>
         <p class="fs-auth-subtitle">
           Regístrate en segundos y lleva el control total de tu stock y facturación desde un solo lugar.
         </p>
+
+        <!-- OAuth Buttons -->
+        <div class="fs-oauth-grid" aria-label="Registrarse con proveedor externo">
+          <button type="button" class="fs-oauth-btn" data-oauth="Google">
+            <i class="bi bi-google" aria-hidden="true"></i>
+            <span>Google</span>
+          </button>
+          <button type="button" class="fs-oauth-btn" data-oauth="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </button>
+          <button type="button" class="fs-oauth-btn" data-oauth="Microsoft">
+            <i class="bi bi-microsoft" aria-hidden="true"></i>
+            <span>Microsoft</span>
+          </button>
+        </div>
+
+        <div class="fs-auth-divider">o regístrate con correo</div>
 
         <form id="registerForm" class="fs-auth-form" novalidate>
           <div>
@@ -144,15 +161,6 @@
           ¿Ya tienes una cuenta?
           <a href="login.html" class="fs-auth-link">Inicia sesión</a>
         </p>
-
-        <div class="fs-auth-proof">
-          <div class="fs-auth-avatars" aria-hidden="true">
-            <span class="fs-auth-avatar">A</span>
-            <span class="fs-auth-avatar">M</span>
-            <span class="fs-auth-avatar">C</span>
-          </div>
-          <span>Más de <strong>12,000 comercios</strong> confían en FactuStock</span>
-        </div>
       </main>
 
       <footer class="fs-auth-footer">

@@ -13,7 +13,7 @@
 
 .fs-auth-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
   min-height: 100vh;
   width: 100%;
 }
@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 28px 48px;
+  padding: 28px 56px 28px 88px;
   background-color: var(--fs-bg);
   min-width: 0;
 }
@@ -40,9 +40,9 @@
 
 .fs-auth-content {
   width: 100%;
-  max-width: 420px;
+  max-width: 480px;
   margin: auto 0;
-  padding: 36px 0;
+  padding: 32px 0;
 }
 
 .fs-auth-badge {
@@ -186,6 +186,61 @@
   margin-top: 4px;
 }
 
+/* OAuth Buttons & Divider */
+.fs-oauth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.fs-oauth-btn {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--fs-border);
+  background-color: var(--fs-surface);
+  color: var(--fs-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.fs-oauth-btn:hover {
+  background-color: var(--fs-surface-alt);
+  border-color: var(--fs-border-strong);
+  transform: translateY(-1px);
+}
+
+.fs-oauth-btn i {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.fs-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--fs-text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fs-auth-divider::before,
+.fs-auth-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--fs-border);
+}
+
 .fs-auth-switch {
   font-size: 0.86rem;
   color: var(--fs-text-muted);
@@ -309,6 +364,7 @@
 }
 
 .fs-auth-emblem {
+  position: relative;
   width: 96px;
   height: 96px;
   border-radius: 22px;
@@ -318,6 +374,43 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  animation: fsEmblemFloat 5.5s ease-in-out infinite;
+}
+
+.fs-auth-emblem::before,
+.fs-auth-emblem::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.fs-auth-emblem::before {
+  inset: -26px;
+  animation: fsRingPulse 4.5s ease-in-out infinite;
+}
+
+.fs-auth-emblem::after {
+  inset: -54px;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.14);
+  animation: fsRingSpin 28s linear infinite;
+}
+
+@keyframes fsEmblemFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes fsRingPulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.08); opacity: 0.18; }
+}
+
+@keyframes fsRingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .fs-auth-emblem-caption {
@@ -326,6 +419,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
+  margin-top: 12px;
 }
 
 /* ============================================================

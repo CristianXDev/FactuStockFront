@@ -78,6 +78,16 @@
     });
   }
 
+  document.querySelectorAll('[data-oauth]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const provider = btn.getAttribute('data-oauth');
+      showFeedback(`Conectando con ${provider}...`);
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 650);
+    });
+  });
+
   const loginForm = document.getElementById('loginForm');
   if (loginForm) {
     loginForm.addEventListener('submit', (e) => {
@@ -151,6 +161,7 @@
   let height = 0;
   let time = 0;
   let rafId = null;
+  const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
 
   function resize() {
     const parent = canvas.parentElement;
@@ -164,8 +175,23 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  canvas.parentElement.addEventListener('mousemove', (e) => {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointer.targetX = (e.clientX - rect.left) / rect.width;
+    pointer.targetY = (e.clientY - rect.top) / rect.height;
+  }, { passive: true });
+
+  canvas.parentElement.addEventListener('mouseleave', () => {
+    pointer.targetX = 0.5;
+    pointer.targetY = 0.5;
+  }, { passive: true });
+
   function draw() {
     if (width === 0 || height === 0) return;
+
+    pointer.x += (pointer.targetX - pointer.x) * 0.06;
+    pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
     ctx.fillStyle = '#09090b';
     ctx.fillRect(0, 0, width, height);
@@ -173,8 +199,8 @@
     const step = 12;
     const cols = Math.ceil(width / step) + 1;
     const rows = Math.ceil(height / step) + 1;
-    const cx = width * 0.5;
-    const cy = height * 0.5;
+    const cx = width * pointer.x;
+    const cy = height * pointer.y;
 
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
@@ -184,20 +210,21 @@
         const dy = (py - cy) / Math.max(height, 1);
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        const wave1 = Math.sin((x * 0.16) + (y * 0.12) + time * 0.9);
-        const wave2 = Math.cos((x * 0.09) - (y * 0.15) - time * 0.65);
-        const radial = Math.sin(dist * 9.5 - time * 1.1);
-        const energy = (wave1 * 0.4 + wave2 * 0.35 + radial * 0.25 + 1) * 0.5;
+        const wave1 = Math.sin((x * 0.16) + (y * 0.12) + time * 1.15);
+        const wave2 = Math.cos((x * 0.09) - (y * 0.15) - time * 0.85);
+        const radial = Math.sin(dist * 11 - time * 1.5);
+        const sweep = Math.sin(((x + y) * 0.08) - time * 0.7);
+        const energy = (wave1 * 0.34 + wave2 * 0.26 + radial * 0.25 + sweep * 0.15 + 1) * 0.5;
 
-        const size = Math.max(1.2, Math.pow(energy, 1.5) * (step - 3));
-        const alpha = 0.08 + Math.pow(energy, 1.8) * 0.72;
+        const size = Math.max(1.2, Math.pow(energy, 1.45) * (step - 2.6));
+        const alpha = 0.08 + Math.pow(energy, 1.75) * 0.76;
 
         ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
         ctx.fillRect(px - size / 2, py - size / 2, size, size);
       }
     }
 
-    time += 0.016;
+    time += 0.022;
     rafId = window.requestAnimationFrame(draw);
   }
 
