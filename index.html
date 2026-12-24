@@ -21,17 +21,19 @@
   <!-- Custom Styles -->
   <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Early theme hydration to prevent flash -->
+  <!-- Early theme hydration to prevent flash (defaults to light mode) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('factustock-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
     })();
   </script>
 </head>
@@ -194,11 +196,12 @@
     </section>
 
     <!-- =========================
-         PARTNER / TRUST LOGO STRIP
+         PARTNER / TRUST INFINITE CAROUSEL
     ========================== -->
     <section class="fs-logos-section" aria-label="Empresas integradas y aliadas">
-      <div class="container">
-        <div class="fs-logos-grid">
+      <div class="fs-marquee">
+        <div class="fs-marquee-track">
+          <!-- Set 1 -->
           <div class="fs-partner-item">
             <i class="bi bi-box-seam"></i>
             <span>LogiTrack</span>
@@ -224,6 +227,35 @@
             <span>EnvíoMax</span>
           </div>
           <div class="fs-partner-item">
+            <i class="bi bi-globe2"></i>
+            <span>DataRetail</span>
+          </div>
+          <!-- Set 2 (duplicate for seamless infinite loop) -->
+          <div class="fs-partner-item" aria-hidden="true">
+            <i class="bi bi-box-seam"></i>
+            <span>LogiTrack</span>
+          </div>
+          <div class="fs-partner-item" aria-hidden="true">
+            <i class="bi bi-circle-half"></i>
+            <span>KronoPay</span>
+          </div>
+          <div class="fs-partner-item" aria-hidden="true">
+            <i class="bi bi-diagram-3"></i>
+            <span>MercadoSync</span>
+          </div>
+          <div class="fs-partner-item" aria-hidden="true">
+            <i class="bi bi-receipt"></i>
+            <span>RedFiscal</span>
+          </div>
+          <div class="fs-partner-item" aria-hidden="true">
+            <i class="bi bi-cpu"></i>
+            <span>NubePOS</span>
+          </div>
+          <div class="fs-partner-item" aria-hidden="true">
+            <i class="bi bi-truck"></i>
+            <span>EnvíoMax</span>
+          </div>
+          <div class="fs-partner-item" aria-hidden="true">
             <i class="bi bi-globe2"></i>
             <span>DataRetail</span>
           </div>
@@ -444,7 +476,7 @@
     <section id="recursos" class="fs-section">
       <div class="container">
         <div class="mb-5 reveal-on-scroll">
-          <p class="fs-eyebrow mb-2">RECURSOS</p>
+          <p class="fs-eyebrow fs-eyebrow-square mb-2">RECURSOS</p>
           <h2 class="fs-section-title mb-0">
             <span class="fs-title-primary d-block">Ideas para el comercio</span>
             <span class="fs-title-muted d-block">electrónico moderno.</span>
@@ -452,57 +484,66 @@
         </div>
 
         <div class="row g-4">
-          <!-- Article 1 -->
+          <!-- Article 1: INSIGHTS -->
           <div class="col-12 col-md-4 reveal-on-scroll">
             <a href="#recursos" class="fs-resource-card d-block h-100 text-decoration-none">
               <div class="fs-resource-cover fs-cover-dark mb-3">
                 <div class="d-flex justify-content-between align-items-start w-100">
-                  <span class="fs-cover-icon"><i class="bi bi-bar-chart-line"></i></span>
+                  <span class="fs-cover-icon"><i class="bi bi-layers"></i></span>
                 </div>
                 <div class="d-flex justify-content-between align-items-end w-100 mt-auto">
-                  <span class="fs-cover-tag">INVENTARIO</span>
-                  <div class="fs-cover-bars" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span class="fs-cover-tag">INSIGHTS</span>
+                  <div class="fs-dot-matrix fs-matrix-1" aria-hidden="true">
+                    <span class="on"></span><span class="mid"></span><span class="on"></span><span class="dim"></span><span class="mid"></span><span class="dim"></span><span class="dim"></span><span class="mid"></span>
+                    <span class="dim"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="mid"></span><span class="dim"></span>
+                    <span class="on"></span><span class="mid"></span><span class="dim"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="mid"></span>
+                    <span class="dim"></span><span class="dim"></span><span class="mid"></span><span class="mid"></span><span class="on"></span><span class="dim"></span><span class="on"></span><span class="dim"></span>
                   </div>
                 </div>
               </div>
-              <h3 class="fs-resource-title">Cómo reducir mermas en tu almacén hasta un 35%</h3>
+              <h3 class="fs-resource-title">El nuevo estándar de inventario para tiendas tech</h3>
             </a>
           </div>
 
-          <!-- Article 2 -->
+          <!-- Article 2: GUÍAS -->
           <div class="col-12 col-md-4 reveal-on-scroll">
             <a href="#recursos" class="fs-resource-card d-block h-100 text-decoration-none">
               <div class="fs-resource-cover fs-cover-dark mb-3">
                 <div class="d-flex justify-content-between align-items-start w-100">
-                  <span class="fs-cover-icon"><i class="bi bi-upc-scan"></i></span>
+                  <span class="fs-cover-icon"><i class="bi bi-diagram-2"></i></span>
                 </div>
                 <div class="d-flex justify-content-between align-items-end w-100 mt-auto">
                   <span class="fs-cover-tag">GUÍAS</span>
-                  <div class="fs-cover-bars" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <div class="fs-dot-matrix fs-matrix-2" aria-hidden="true">
+                    <span class="dim"></span><span class="on"></span><span class="dim"></span><span class="mid"></span><span class="on"></span><span class="dim"></span><span class="mid"></span><span class="dim"></span>
+                    <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="mid"></span><span class="on"></span><span class="dim"></span>
+                    <span class="mid"></span><span class="dim"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="mid"></span><span class="on"></span>
+                    <span class="mid"></span><span class="dim"></span><span class="mid"></span><span class="on"></span><span class="dim"></span><span class="dim"></span><span class="on"></span><span class="mid"></span>
                   </div>
                 </div>
               </div>
-              <h3 class="fs-resource-title">Guía práctica para migrar tu tienda a un POS en la nube</h3>
+              <h3 class="fs-resource-title">Cómo automatizar el control por IMEI y garantías</h3>
             </a>
           </div>
 
-          <!-- Article 3 -->
+          <!-- Article 3: ESTRATEGIA -->
           <div class="col-12 col-md-4 reveal-on-scroll">
             <a href="#recursos" class="fs-resource-card d-block h-100 text-decoration-none">
               <div class="fs-resource-cover fs-cover-light mb-3">
                 <div class="d-flex justify-content-between align-items-start w-100">
-                  <span class="fs-cover-icon"><i class="bi bi-receipt-cutoff"></i></span>
+                  <span class="fs-cover-icon"><i class="bi bi-rocket-takeoff"></i></span>
                 </div>
                 <div class="d-flex justify-content-between align-items-end w-100 mt-auto">
-                  <span class="fs-cover-tag">FACTURACIÓN</span>
-                  <div class="fs-cover-bars" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span class="fs-cover-tag">ESTRATEGIA</span>
+                  <div class="fs-dot-matrix fs-matrix-3" aria-hidden="true">
+                    <span class="on"></span><span class="on"></span><span class="dim"></span><span class="on"></span><span class="mid"></span><span class="dim"></span><span class="on"></span><span class="dim"></span>
+                    <span class="dim"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="mid"></span><span class="dim"></span><span class="mid"></span>
+                    <span class="mid"></span><span class="dim"></span><span class="mid"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="dim"></span>
+                    <span class="dim"></span><span class="mid"></span><span class="on"></span><span class="on"></span><span class="dim"></span><span class="on"></span><span class="mid"></span><span class="dim"></span>
                   </div>
                 </div>
               </div>
-              <h3 class="fs-resource-title">Automatización de facturación para equipos en crecimiento</h3>
+              <h3 class="fs-resource-title">Por qué los comercios digitalizados facturan más rápido</h3>
             </a>
           </div>
         </div>

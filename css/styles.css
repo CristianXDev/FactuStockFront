@@ -231,10 +231,9 @@ body {
    ============================================================ */
 
 .fs-navbar {
-  padding: 0.95rem 0;
+  padding: 0.9rem 0;
   background-color: var(--fs-nav-bg-top);
   border-bottom: 1px solid transparent;
-  transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease, padding 0.28s ease;
   z-index: 1030;
 }
 
@@ -503,39 +502,73 @@ body {
 }
 
 /* ============================================================
-   Partner / Trust Logo Strip
+   Partner / Trust Infinite Auto-Scrolling Carousel
    ============================================================ */
 
 .fs-logos-section {
-  padding: 2.5rem 0;
+  padding: 2.15rem 0;
   border-top: 1px solid var(--fs-border);
   border-bottom: 1px solid var(--fs-border);
   background-color: var(--fs-bg);
+  overflow: hidden;
 }
 
-.fs-logos-grid {
+.fs-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
+}
+
+.fs-marquee-track {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 1.5rem 2.75rem;
+  width: max-content;
+  gap: 3.5rem;
+  animation: fs-marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.fs-marquee:hover .fs-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes fs-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 1.75rem));
+  }
 }
 
 .fs-partner-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.92rem;
+  gap: 0.5rem;
+  font-size: 0.96rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--fs-text-muted);
-  opacity: 0.82;
+  opacity: 0.85;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
 .fs-partner-item:hover {
   opacity: 1;
   color: var(--fs-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-marquee-track {
+    animation: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
 }
 
 /* ============================================================
@@ -558,6 +591,22 @@ body {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--fs-text-muted);
+}
+
+.fs-eyebrow-square {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fs-eyebrow-square::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--fs-text);
+  border-radius: 1px;
+  flex-shrink: 0;
 }
 
 .fs-section-title {
@@ -866,86 +915,109 @@ body {
 }
 
 /* ============================================================
-   Resources / Blog Cards
+   Resources / Blog Cards (Matching Reference Layout)
    ============================================================ */
 
 .fs-resource-card {
   color: inherit;
-  transition: transform 0.2s ease;
+  transition: transform 0.22s ease;
 }
 
 .fs-resource-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 .fs-resource-cover {
   aspect-ratio: 16 / 10;
-  border-radius: 5px;
-  padding: 1.25rem;
+  border-radius: 10px;
+  padding: 1.45rem 1.5rem;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--fs-border);
-  transition: border-color 0.2s ease;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.fs-resource-card:hover .fs-resource-cover {
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.32);
 }
 
 .fs-cover-dark {
-  background-color: #0d0d0f;
+  background-color: #111113;
   color: #ffffff;
-  border-color: #27272a;
+  border-color: #1d1d21;
 }
 
 .fs-cover-light {
-  background-color: #f0f0f2;
-  color: #0a0a0a;
+  background-color: #efefef;
+  color: #111113;
   border-color: #e4e4e7;
 }
 
 [data-theme="dark"] .fs-cover-light {
-  background-color: #1f1f23;
+  background-color: #202024;
   color: #fafafa;
-  border-color: #3f3f46;
+  border-color: #2e2e34;
 }
 
 .fs-cover-icon {
-  font-size: 1.1rem;
-  opacity: 0.9;
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: 0.92;
 }
 
 .fs-cover-tag {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+/* 8x4 Pixel Dot Matrix Artwork */
+.fs-dot-matrix {
+  display: grid;
+  grid-template-columns: repeat(8, 7px);
+  grid-template-rows: repeat(4, 7px);
+  gap: 5px;
+}
+
+.fs-dot-matrix span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background-color: currentColor;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.fs-dot-matrix span.on {
+  opacity: 0.95;
+}
+
+.fs-dot-matrix span.mid {
+  opacity: 0.45;
+}
+
+.fs-dot-matrix span.dim {
+  opacity: 0.16;
+}
+
+.fs-resource-card:hover .fs-dot-matrix span.dim {
+  opacity: 0.32;
+}
+
+.fs-resource-card:hover .fs-dot-matrix span.mid {
   opacity: 0.7;
 }
 
-.fs-cover-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 22px;
-  opacity: 0.75;
-}
-
-.fs-cover-bars span {
-  display: block;
-  width: 4px;
-  background-color: currentColor;
-}
-
-.fs-cover-bars span:nth-child(1) { height: 45%; }
-.fs-cover-bars span:nth-child(2) { height: 90%; }
-.fs-cover-bars span:nth-child(3) { height: 60%; }
-.fs-cover-bars span:nth-child(4) { height: 100%; }
-.fs-cover-bars span:nth-child(5) { height: 50%; }
-.fs-cover-bars span:nth-child(6) { height: 80%; }
-
 .fs-resource-title {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -0.015em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
   color: var(--fs-text);
   margin: 0;
+  max-width: 92%;
 }
 
 .fs-resource-card:hover .fs-resource-title {
