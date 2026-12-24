@@ -103,16 +103,46 @@
     }
   });
 
-  // Active sidebar link handling
+  // Auto-expand collapsed desktop sidebar when clicking a submenu toggle
+  const submenuToggles = document.querySelectorAll('.fs-sidebar-toggle');
+  submenuToggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      if (shell && shell.classList.contains('sidebar-collapsed')) {
+        shell.classList.remove('sidebar-collapsed');
+      }
+    });
+  });
+
+  // Active sidebar link & sublink handling
   const sidebarLinks = document.querySelectorAll('.fs-sidebar-link[data-section]');
+  const sidebarSublinks = document.querySelectorAll('.fs-sidebar-sublink');
+
+  function clearAllActiveNav() {
+    sidebarLinks.forEach((item) => item.classList.remove('active'));
+    sidebarSublinks.forEach((item) => item.classList.remove('active'));
+  }
+
   sidebarLinks.forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      sidebarLinks.forEach((item) => item.classList.remove('active'));
+      clearAllActiveNav();
       link.classList.add('active');
       closeMobileSidebar();
       const section = link.getAttribute('data-section');
       if (section && section !== 'Resumen') {
+        showToast(`Sección seleccionada: ${section}`);
+      }
+    });
+  });
+
+  sidebarSublinks.forEach((sublink) => {
+    sublink.addEventListener('click', (e) => {
+      e.preventDefault();
+      clearAllActiveNav();
+      sublink.classList.add('active');
+      closeMobileSidebar();
+      const section = sublink.getAttribute('data-section');
+      if (section) {
         showToast(`Sección seleccionada: ${section}`);
       }
     });

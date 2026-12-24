@@ -40,6 +40,55 @@
   --fs-dash-active-pill: #1f1f23;
   --fs-dash-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --fs-dash-shadow-md: 0 16px 40px -12px rgba(0, 0, 0, 0.72);
+  --fs-scroll-thumb: #3f3f46;
+  --fs-scroll-thumb-hover: #71717a;
+  --fs-scroll-track: transparent;
+}
+
+:root,
+[data-theme="light"] {
+  --fs-scroll-thumb: #d4d4d4;
+  --fs-scroll-thumb-hover: #a3a3a3;
+  --fs-scroll-track: transparent;
+}
+
+/* Custom Monochrome Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fs-scroll-thumb) var(--fs-scroll-track);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fs-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--fs-scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fs-scroll-thumb-hover);
+}
+
+.fs-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.fs-sidebar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+.fs-sidebar:hover::-webkit-scrollbar-thumb,
+.fs-sidebar:focus-within::-webkit-scrollbar-thumb {
+  background-color: var(--fs-scroll-thumb);
 }
 
 /* ============================================================
@@ -158,6 +207,68 @@
   font-weight: 600;
 }
 
+/* Sidebar Collapsible Dropdown Submenus */
+.fs-sidebar-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.fs-sidebar-toggle[aria-expanded="true"] {
+  color: var(--fs-text);
+  background-color: var(--fs-surface-alt);
+}
+
+.fs-sidebar-chevron {
+  margin-left: auto;
+  font-size: 0.72rem !important;
+  width: auto !important;
+  color: var(--fs-text-muted);
+  transition: transform 0.22s ease, color 0.15s ease;
+}
+
+.fs-sidebar-toggle[aria-expanded="true"] .fs-sidebar-chevron {
+  transform: rotate(180deg);
+  color: var(--fs-text);
+}
+
+.fs-sidebar-submenu {
+  list-style: none;
+  margin: 3px 0 6px 21px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px solid var(--fs-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fs-sidebar-sublink {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--fs-text-muted);
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease, padding-left 0.14s ease;
+}
+
+.fs-sidebar-sublink:hover {
+  background-color: var(--fs-surface-alt);
+  color: var(--fs-text);
+  padding-left: 13px;
+}
+
+.fs-sidebar-sublink.active {
+  background-color: var(--fs-dash-active-pill);
+  color: var(--fs-text);
+  font-weight: 600;
+}
+
 .fs-sidebar-divider {
   height: 1px;
   background-color: var(--fs-border);
@@ -201,6 +312,10 @@
 
 .fs-dash-shell.sidebar-collapsed .fs-sidebar-label {
   display: none;
+}
+
+.fs-dash-shell.sidebar-collapsed .fs-sidebar-collapse {
+  display: none !important;
 }
 
 .fs-dash-shell.sidebar-collapsed .fs-sidebar-header {
@@ -357,6 +472,53 @@
   padding: 0 14px;
   font-size: 0.84rem;
   border-radius: 6px;
+}
+
+/* Interactive Open-Menu Effect for "+ Nuevo" Button */
+.fs-new-btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.fs-new-btn .fs-new-icon {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fs-new-btn::after {
+  transition: transform 0.22s ease;
+}
+
+.fs-new-btn.show,
+.fs-new-btn[aria-expanded="true"] {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 0 0 3px var(--fs-border-strong), 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+.fs-new-btn.show .fs-new-icon,
+.fs-new-btn[aria-expanded="true"] .fs-new-icon {
+  transform: rotate(45deg);
+}
+
+.fs-new-btn.show::after,
+.fs-new-btn[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+/* Dropdown menu smooth reveal animation */
+@keyframes fsDropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fs-dropdown-menu.show {
+  animation: fsDropdownReveal 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top right;
 }
 
 .fs-profile-dd-btn {
@@ -1228,6 +1390,40 @@
 }
 
 @media (max-width: 575.98px) {
+  .fs-dash-navbar {
+    gap: 8px;
+  }
+
+  .fs-dash-nav-left {
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .fs-dash-greeting {
+    flex-shrink: 1;
+    overflow: hidden;
+  }
+
+  .fs-dash-title {
+    font-size: 0.98rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fs-dash-nav-actions {
+    gap: 6px;
+  }
+
+  .fs-btn-sm-nav {
+    padding: 0 10px;
+  }
+
+  .fs-profile-dd-btn {
+    padding: 0 6px 0 4px;
+    gap: 4px;
+  }
+
   .fs-chart-wrap {
     height: 200px;
   }

@@ -70,7 +70,7 @@
       </div>
 
       <!-- Primary Navigation -->
-      <nav class="fs-sidebar-nav" aria-label="Navegación principal">
+      <nav class="fs-sidebar-nav" id="sidebarNavAccordion" aria-label="Navegación principal">
         <ul class="fs-sidebar-menu">
           <li>
             <a href="#resumen" class="fs-sidebar-link active" data-section="Resumen">
@@ -78,23 +78,74 @@
               <span class="fs-sidebar-label">Inicio</span>
             </a>
           </li>
-          <li>
-            <a href="#clientes" class="fs-sidebar-link" data-section="Clientes">
+
+          <!-- Submenu: Clientes -->
+          <li class="fs-sidebar-has-sub">
+            <button
+              type="button"
+              class="fs-sidebar-link fs-sidebar-toggle collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#subClientes"
+              aria-expanded="false"
+              aria-controls="subClientes"
+            >
               <i class="bi bi-people"></i>
               <span class="fs-sidebar-label">Clientes</span>
-            </a>
+              <i class="bi bi-chevron-down fs-sidebar-chevron fs-sidebar-label" aria-hidden="true"></i>
+            </button>
+            <div class="collapse fs-sidebar-collapse" id="subClientes" data-bs-parent="#sidebarNavAccordion">
+              <ul class="fs-sidebar-submenu">
+                <li><a href="#clientes-lista" class="fs-sidebar-sublink" data-section="Directorio de clientes">Directorio</a></li>
+                <li><a href="#clientes-creditos" class="fs-sidebar-sublink" data-section="Cuentas por cobrar">Cuentas por cobrar</a></li>
+                <li><a href="#clientes-nuevo" class="fs-sidebar-sublink" data-section="Nuevo cliente">Nuevo cliente</a></li>
+              </ul>
+            </div>
           </li>
-          <li>
-            <a href="#inventario" class="fs-sidebar-link" data-section="Inventario">
+
+          <!-- Submenu: Inventario -->
+          <li class="fs-sidebar-has-sub">
+            <button
+              type="button"
+              class="fs-sidebar-link fs-sidebar-toggle collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#subInventario"
+              aria-expanded="false"
+              aria-controls="subInventario"
+            >
               <i class="bi bi-box-seam"></i>
               <span class="fs-sidebar-label">Inventario</span>
-            </a>
+              <i class="bi bi-chevron-down fs-sidebar-chevron fs-sidebar-label" aria-hidden="true"></i>
+            </button>
+            <div class="collapse fs-sidebar-collapse" id="subInventario" data-bs-parent="#sidebarNavAccordion">
+              <ul class="fs-sidebar-submenu">
+                <li><a href="#inventario-productos" class="fs-sidebar-sublink" data-section="Productos">Productos</a></li>
+                <li><a href="#inventario-categorias" class="fs-sidebar-sublink" data-section="Categorías">Categorías</a></li>
+                <li><a href="#inventario-alertas" class="fs-sidebar-sublink" data-section="Alertas de stock">Alertas de stock</a></li>
+              </ul>
+            </div>
           </li>
-          <li>
-            <a href="#pos" class="fs-sidebar-link" data-section="Punto de Venta">
+
+          <!-- Submenu: Punto de venta -->
+          <li class="fs-sidebar-has-sub">
+            <button
+              type="button"
+              class="fs-sidebar-link fs-sidebar-toggle collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#subPos"
+              aria-expanded="false"
+              aria-controls="subPos"
+            >
               <i class="bi bi-shop"></i>
               <span class="fs-sidebar-label">Punto de venta</span>
-            </a>
+              <i class="bi bi-chevron-down fs-sidebar-chevron fs-sidebar-label" aria-hidden="true"></i>
+            </button>
+            <div class="collapse fs-sidebar-collapse" id="subPos" data-bs-parent="#sidebarNavAccordion">
+              <ul class="fs-sidebar-submenu">
+                <li><a href="#pos-terminal" class="fs-sidebar-sublink" data-section="Terminal POS">Nueva venta</a></li>
+                <li><a href="#pos-caja" class="fs-sidebar-sublink" data-section="Caja activa">Caja activa</a></li>
+                <li><a href="#pos-turnos" class="fs-sidebar-sublink" data-section="Cierres de turno">Cierres de turno</a></li>
+              </ul>
+            </div>
           </li>
         </ul>
 
@@ -102,12 +153,29 @@
         <div class="fs-sidebar-group-title fs-sidebar-label">Herramientas</div>
 
         <ul class="fs-sidebar-menu">
-          <li>
-            <a href="#facturas" class="fs-sidebar-link" data-section="Facturas">
+          <!-- Submenu: Facturas -->
+          <li class="fs-sidebar-has-sub">
+            <button
+              type="button"
+              class="fs-sidebar-link fs-sidebar-toggle collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#subFacturas"
+              aria-expanded="false"
+              aria-controls="subFacturas"
+            >
               <i class="bi bi-receipt"></i>
               <span class="fs-sidebar-label">Facturas</span>
-            </a>
+              <i class="bi bi-chevron-down fs-sidebar-chevron fs-sidebar-label" aria-hidden="true"></i>
+            </button>
+            <div class="collapse fs-sidebar-collapse" id="subFacturas" data-bs-parent="#sidebarNavAccordion">
+              <ul class="fs-sidebar-submenu">
+                <li><a href="#facturas-emitir" class="fs-sidebar-sublink" data-section="Emitir factura">Emitir factura</a></li>
+                <li><a href="#facturas-historial" class="fs-sidebar-sublink" data-section="Historial de facturas">Historial</a></li>
+                <li><a href="#facturas-notas" class="fs-sidebar-sublink" data-section="Notas de crédito">Notas de crédito</a></li>
+              </ul>
+            </div>
           </li>
+
           <li>
             <a href="#proveedores" class="fs-sidebar-link" data-section="Proveedores">
               <i class="bi bi-truck"></i>
@@ -120,12 +188,29 @@
               <span class="fs-sidebar-label">Caja y balance</span>
             </a>
           </li>
-          <li>
-            <a href="#contabilidad" class="fs-sidebar-link" data-section="Contabilidad">
+
+          <!-- Submenu: Contabilidad -->
+          <li class="fs-sidebar-has-sub">
+            <button
+              type="button"
+              class="fs-sidebar-link fs-sidebar-toggle collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#subContabilidad"
+              aria-expanded="false"
+              aria-controls="subContabilidad"
+            >
               <i class="bi bi-graph-up"></i>
               <span class="fs-sidebar-label">Contabilidad</span>
-            </a>
+              <i class="bi bi-chevron-down fs-sidebar-chevron fs-sidebar-label" aria-hidden="true"></i>
+            </button>
+            <div class="collapse fs-sidebar-collapse" id="subContabilidad" data-bs-parent="#sidebarNavAccordion">
+              <ul class="fs-sidebar-submenu">
+                <li><a href="#cont-resumen" class="fs-sidebar-sublink" data-section="Resumen financiero">Resumen financiero</a></li>
+                <li><a href="#cont-reportes" class="fs-sidebar-sublink" data-section="Reportes fiscales">Reportes</a></li>
+              </ul>
+            </div>
           </li>
+
           <li>
             <a href="#impuestos" class="fs-sidebar-link" data-section="Impuestos">
               <i class="bi bi-file-earmark-text"></i>
@@ -234,13 +319,13 @@
           <!-- Quick Create Dropdown -->
           <div class="dropdown">
             <button
-              class="btn fs-btn fs-btn-primary fs-btn-sm-nav dropdown-toggle"
+              class="btn fs-btn fs-btn-primary fs-btn-sm-nav fs-new-btn dropdown-toggle"
               type="button"
               id="quickCreateDropdown"
               data-bs-toggle="dropdown"
               aria-expanded="false"
             >
-              <i class="bi bi-plus-lg"></i>
+              <i class="bi bi-plus-lg fs-new-icon" aria-hidden="true"></i>
               <span class="d-none d-sm-inline ms-1">Nuevo</span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end fs-dropdown-menu" aria-labelledby="quickCreateDropdown">
