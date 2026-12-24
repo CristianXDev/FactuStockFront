@@ -523,23 +523,28 @@ body {
 
 .fs-marquee-track {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   width: max-content;
-  gap: 3.5rem;
-  animation: fs-marquee-scroll 28s linear infinite;
+  animation: fs-marquee-scroll 26s linear infinite;
   will-change: transform;
 }
 
-.fs-marquee:hover .fs-marquee-track {
-  animation-play-state: paused;
+.fs-marquee-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4rem;
+  padding-right: 4rem;
 }
 
 @keyframes fs-marquee-scroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(calc(-50% - 1.75rem));
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -560,15 +565,6 @@ body {
 .fs-partner-item:hover {
   opacity: 1;
   color: var(--fs-text);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fs-marquee-track {
-    animation: none;
-    justify-content: center;
-    flex-wrap: wrap;
-    width: 100%;
-  }
 }
 
 /* ============================================================
@@ -1018,11 +1014,11 @@ body {
   color: var(--fs-text);
   margin: 0;
   max-width: 92%;
+  text-decoration: none;
 }
 
 .fs-resource-card:hover .fs-resource-title {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 /* ============================================================
