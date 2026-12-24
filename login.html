@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Inicia sesión en FactuStock para gestionar tu inventario, facturación POS y ventas al instante." />
+  <title>Iniciar sesión — FactuStock</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%230a0a0a'/%3E%3Crect x='7' y='7' width='10' height='3' fill='%23ffffff'/%3E%3Crect x='7' y='13' width='6' height='3' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Shared FactuStock Design System & Auth Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+
+  <!-- Early theme hydration to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('factustock-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body class="fs-auth-body">
+
+  <div class="fs-auth-layout">
+    <!-- Left Column: Form -->
+    <section class="fs-auth-left">
+      <header class="fs-auth-topbar">
+        <a href="index.html" class="fs-brand d-flex align-items-center gap-2 text-decoration-none">
+          <span class="fs-logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.2" />
+              <rect x="7" y="7" width="10" height="3" fill="currentColor" />
+              <rect x="7" y="13" width="6" height="3" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="fw-bold tracking-tight">FactuStock</span>
+        </a>
+
+        <button type="button" class="btn fs-btn-icon theme-toggle-btn" aria-label="Cambiar modo claro u oscuro" title="Cambiar tema">
+          <i class="bi bi-moon-fill theme-icon-moon"></i>
+          <i class="bi bi-sun-fill theme-icon-sun"></i>
+        </button>
+      </header>
+
+      <main class="fs-auth-content">
+        <span class="fs-auth-badge">Acceso a la plataforma</span>
+        <h1 class="fs-auth-title">Inicia sesión</h1>
+        <p class="fs-auth-subtitle">
+          Ingresa tus credenciales para acceder a tu panel de inventario, facturación POS y reportes.
+        </p>
+
+        <form id="loginForm" class="fs-auth-form" novalidate>
+          <div>
+            <label for="loginEmail" class="fs-auth-label">Correo electrónico</label>
+            <input
+              type="email"
+              id="loginEmail"
+              class="fs-auth-input"
+              placeholder="tu@correo.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="loginPassword" class="fs-auth-label">Contraseña</label>
+            <div class="fs-auth-input-wrap">
+              <input
+                type="password"
+                id="loginPassword"
+                class="fs-auth-input has-toggle"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="fs-pwd-toggle" data-target="loginPassword" aria-label="Mostrar u ocultar contraseña">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="fs-auth-row">
+            <label class="fs-auth-check">
+              <input type="checkbox" id="rememberMe" />
+              <span>Recordar sesión</span>
+            </label>
+            <a href="#recuperar" class="fs-auth-link" id="forgotPwdLink">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <div id="authFeedback" class="fs-auth-feedback" role="status" aria-live="polite">
+            <i class="bi bi-info-circle"></i>
+            <span id="authFeedbackText"></span>
+          </div>
+
+          <button type="submit" class="btn fs-btn fs-btn-primary fs-auth-submit">
+            Iniciar sesión
+          </button>
+        </form>
+
+        <p class="fs-auth-switch mb-0">
+          ¿No tienes una cuenta?
+          <a href="registre.html" class="fs-auth-link">Regístrate gratis</a>
+        </p>
+
+        <div class="fs-auth-proof">
+          <div class="fs-auth-avatars" aria-hidden="true">
+            <span class="fs-auth-avatar">A</span>
+            <span class="fs-auth-avatar">M</span>
+            <span class="fs-auth-avatar">C</span>
+          </div>
+          <span>Más de <strong>12,000 comercios</strong> confían en FactuStock</span>
+        </div>
+      </main>
+
+      <footer class="fs-auth-footer">
+        <span>© 2026 FactuStock. Todos los derechos reservados.</span>
+        <div class="fs-auth-socials" aria-label="Redes sociales">
+          <a href="#" aria-label="X / Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Right Column: Monochrome Halftone Artwork -->
+    <aside class="fs-auth-right" aria-hidden="true">
+      <canvas id="halftoneCanvas" class="fs-auth-canvas"></canvas>
+      <div class="fs-auth-artwork-center">
+        <div class="fs-auth-emblem">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.2" />
+            <rect x="7" y="7" width="10" height="3" fill="currentColor" />
+            <rect x="7" y="13" width="6" height="3" fill="currentColor" />
+          </svg>
+        </div>
+        <span class="fs-auth-emblem-caption">FactuStock · Control Total</span>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
