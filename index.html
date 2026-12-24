@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FactuStock es la plataforma moderna de control de inventario y facturación POS para comercios que escalan. Gestiona stock, emite facturas y analiza ventas al instante." />
+  <title>FactuStock — Controla tu stock. Factura al instante.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%230a0a0a'/%3E%3Crect x='7' y='7' width='10' height='3' fill='%23ffffff'/%3E%3Crect x='7' y='13' width='6' height='3' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Early theme hydration to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('factustock-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- =========================
+       STICKY NAVBAR
+  ========================== -->
+  <header id="siteNavbar" class="navbar navbar-expand-lg sticky-top fs-navbar">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand fs-brand d-flex align-items-center gap-2" href="#inicio" id="navBrand">
+        <span class="fs-logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.2" />
+            <rect x="7" y="7" width="10" height="3" fill="currentColor" />
+            <rect x="7" y="13" width="6" height="3" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="fw-bold tracking-tight">FactuStock</span>
+      </a>
+
+      <!-- Mobile right controls (Theme toggle + Hamburger) -->
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <button type="button" class="btn fs-btn-icon theme-toggle-btn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <i class="bi bi-moon-fill theme-icon-moon"></i>
+          <i class="bi bi-sun-fill theme-icon-sun"></i>
+        </button>
+        <button class="navbar-toggler fs-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+
+      <!-- Collapsible nav links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item">
+            <a class="nav-link fs-nav-link" href="#funciones">Funciones</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fs-nav-link" href="#precios">Facturación POS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fs-nav-link" href="#precios">Precios</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fs-nav-link" href="#recursos">Recursos</a>
+          </li>
+        </ul>
+
+        <!-- Desktop right controls -->
+        <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+          <button type="button" id="themeToggleDesktop" class="btn fs-btn-icon theme-toggle-btn d-none d-lg-inline-flex" aria-label="Cambiar tema claro u oscuro" title="Cambiar modo claro / oscuro">
+            <i class="bi bi-moon-fill theme-icon-moon"></i>
+            <i class="bi bi-sun-fill theme-icon-sun"></i>
+          </button>
+          <a href="#precios" id="navCtaBtn" class="btn fs-btn fs-btn-primary">
+            Comenzar ahora
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================
+         HERO SECTION (with custom monochrome background design)
+    ========================== -->
+    <section id="inicio" class="fs-hero">
+      <!-- Background artwork layers (light & dark switch automatically) -->
+      <div class="fs-hero-bg fs-hero-bg-light" aria-hidden="true"></div>
+      <div class="fs-hero-bg fs-hero-bg-dark" aria-hidden="true"></div>
+      <div class="fs-hero-fade" aria-hidden="true"></div>
+
+      <div class="container position-relative">
+        <div class="row justify-content-center text-center">
+          <div class="col-12 col-xl-9 col-xxl-8">
+            <!-- Announcement badge -->
+            <a href="#funciones" class="fs-hero-badge mb-4" id="heroBadge">
+              <span class="fs-hero-badge-tag">Nuevo</span>
+              <span class="fs-hero-badge-text">FactuStock v2.0 ya disponible</span>
+              <i class="bi bi-chevron-right ms-1"></i>
+            </a>
+
+            <!-- Main Headline -->
+            <h1 class="fs-hero-title mb-4">
+              Controla tu stock.<br />
+              Factura al instante.<br />
+              Escala tu tienda.
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="fs-hero-subtitle mx-auto mb-4 pb-1">
+              Una plataforma integral de inventario y punto de venta pensada para comercios modernos.
+              Gestiona productos, emite facturas y analiza tus ventas desde un solo lugar.
+            </p>
+
+            <!-- Action Buttons (modern squared style) -->
+            <div class="d-flex flex-column flex-sm-row justify-content-center align-items-stretch align-items-sm-center gap-3 mb-4">
+              <a href="#precios" id="heroPrimaryBtn" class="btn fs-btn fs-btn-primary fs-btn-lg">
+                <span>Comenzar ahora</span>
+                <i class="bi bi-arrow-right ms-2 fs-btn-arrow"></i>
+              </a>
+              <a href="#dashboard-preview" id="heroSecondaryBtn" class="btn fs-btn fs-btn-outline fs-btn-lg">
+                <span>Ver demostración</span>
+              </a>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="fs-social-proof d-inline-flex flex-wrap justify-content-center align-items-center gap-2 mb-5">
+              <div class="fs-avatar-stack" aria-hidden="true">
+                <span class="fs-avatar-dot">A</span>
+                <span class="fs-avatar-dot">M</span>
+                <span class="fs-avatar-dot">C</span>
+              </div>
+              <span class="fs-social-text">Más de <strong>12,000 comercios</strong> confían en FactuStock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Image Container -->
+        <div id="dashboard-preview" class="row justify-content-center">
+          <div class="col-12 col-xl-11">
+            <div class="fs-dashboard-frame reveal-on-scroll">
+              <!-- Minimal browser/app window header bar -->
+              <div class="fs-window-bar">
+                <div class="fs-window-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="fs-window-url">
+                  <i class="bi bi-lock-fill me-1"></i>
+                  app.factustock.com/panel
+                </div>
+                <div class="fs-window-spacer" aria-hidden="true">
+                  <i class="bi bi-arrow-clockwise"></i>
+                </div>
+              </div>
+
+              <!-- Image container for light & dark dashboard previews -->
+              <div class="fs-dashboard-img-wrap">
+                <img
+                  src="assets/img/dashboard-light.jpg"
+                  alt="Vista previa del panel de control de FactuStock en modo claro mostrando ventas, inventario y facturas recientes"
+                  class="img-fluid w-100 fs-dashboard-img fs-dashboard-img-light"
+                  loading="eager"
+                />
+                <img
+                  src="assets/img/dashboard-dark.jpg"
+                  alt="Vista previa del panel de control de FactuStock en modo oscuro mostrando ventas, inventario y facturas recientes"
+                  class="img-fluid w-100 fs-dashboard-img fs-dashboard-img-dark"
+                  loading="eager"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PARTNER / TRUST LOGO STRIP
+    ========================== -->
+    <section class="fs-logos-section" aria-label="Empresas integradas y aliadas">
+      <div class="container">
+        <div class="fs-logos-grid">
+          <div class="fs-partner-item">
+            <i class="bi bi-box-seam"></i>
+            <span>LogiTrack</span>
+          </div>
+          <div class="fs-partner-item">
+            <i class="bi bi-circle-half"></i>
+            <span>KronoPay</span>
+          </div>
+          <div class="fs-partner-item">
+            <i class="bi bi-diagram-3"></i>
+            <span>MercadoSync</span>
+          </div>
+          <div class="fs-partner-item">
+            <i class="bi bi-receipt"></i>
+            <span>RedFiscal</span>
+          </div>
+          <div class="fs-partner-item">
+            <i class="bi bi-cpu"></i>
+            <span>NubePOS</span>
+          </div>
+          <div class="fs-partner-item">
+            <i class="bi bi-truck"></i>
+            <span>EnvíoMax</span>
+          </div>
+          <div class="fs-partner-item">
+            <i class="bi bi-globe2"></i>
+            <span>DataRetail</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FEATURES SECTION
+    ========================== -->
+    <section id="funciones" class="fs-section">
+      <div class="container">
+        <div class="mb-5 reveal-on-scroll">
+          <p class="fs-eyebrow mb-2">FUNCIONES PRINCIPALES</p>
+          <h2 class="fs-section-title mb-0">
+            <span class="fs-title-primary d-block">Todo lo que tu tienda necesita.</span>
+            <span class="fs-title-muted d-block">Sincronizado al instante.</span>
+          </h2>
+        </div>
+
+        <div class="d-flex flex-column gap-4">
+          <!-- Feature Card 1 -->
+          <article class="fs-feature-card reveal-on-scroll">
+            <div class="row g-0 align-items-stretch">
+              <div class="col-12 col-lg-6 fs-feature-visual">
+                <div class="fs-visual-stack">
+                  <div class="fs-mini-card fs-mini-card-light">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                      <span class="fs-mini-label">VENTA #FAC-0891</span>
+                      <span class="fs-mini-badge">En vivo</span>
+                    </div>
+                    <p class="fs-mini-title mb-0">12 unidades descontadas de Almacén Central</p>
+                  </div>
+                  <div class="fs-mini-card fs-mini-card-dark ms-lg-5">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                      <span class="fs-mini-label-inv"><i class="bi bi-check2-circle me-1"></i> Sincronización completada</span>
+                    </div>
+                    <div class="fs-skeleton-line w-75 mb-2"></div>
+                    <div class="fs-skeleton-line w-50"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6 fs-feature-body">
+                <h3 class="fs-feature-heading mb-3">Sincronización en tiempo real</h3>
+                <p class="fs-feature-text mb-0">
+                  Cada venta registrada en tu tienda física o canal en línea descuenta el inventario de inmediato,
+                  actualiza tus existencias y mantiene tus reportes contables siempre al día sin errores manuales.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature Card 2 -->
+          <article class="fs-feature-card reveal-on-scroll">
+            <div class="row g-0 align-items-stretch">
+              <div class="col-12 col-lg-6 fs-feature-visual">
+                <div class="fs-pill-stack">
+                  <div class="fs-status-row">
+                    <i class="bi bi-exclamation-square"></i>
+                    <span>Stock bajo detectado · SKU-204</span>
+                  </div>
+                  <div class="fs-status-row fs-status-row-active">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    <span>Orden de compra generada automáticamente</span>
+                  </div>
+                  <div class="fs-status-row">
+                    <i class="bi bi-file-earmark-check"></i>
+                    <span>Factura electrónica emitida · #0892</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6 fs-feature-body">
+                <h3 class="fs-feature-heading mb-3">Alertas y control inteligente</h3>
+                <p class="fs-feature-text mb-0">
+                  Configura niveles mínimos por sucursal para recibir avisos automáticos antes de quedarte sin productos clave.
+                  Emite órdenes de compra y gestiona proveedores con trazabilidad completa en un clic.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature Card 3 -->
+          <article class="fs-feature-card reveal-on-scroll">
+            <div class="row g-0 align-items-stretch">
+              <div class="col-12 col-lg-6 fs-feature-visual">
+                <div class="fs-chart-card">
+                  <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                      <span class="fs-mini-label d-block mb-1">Tasa de rotación</span>
+                      <div class="fs-chart-value">94.2%</div>
+                    </div>
+                    <span class="fs-chart-pill">+12.4%</span>
+                  </div>
+                  <div class="fs-mini-bars" aria-hidden="true">
+                    <span style="height: 28%"></span>
+                    <span style="height: 40%"></span>
+                    <span style="height: 34%"></span>
+                    <span style="height: 52%"></span>
+                    <span style="height: 44%"></span>
+                    <span style="height: 60%"></span>
+                    <span style="height: 48%"></span>
+                    <span class="active" style="height: 88%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6 fs-feature-body">
+                <h3 class="fs-feature-heading mb-3">Reportes que impulsan decisiones</h3>
+                <p class="fs-feature-text mb-0">
+                  Visualiza márgenes de ganancia, rotación de productos y flujo de caja en cuestión de segundos.
+                  Exporta cierres de caja, libros fiscales e informes ejecutivos en PDF o Excel cuando los necesites.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PRICING SECTION
+    ========================== -->
+    <section id="precios" class="fs-section fs-section-bordered">
+      <div class="container">
+        <div class="mb-5 reveal-on-scroll">
+          <p class="fs-eyebrow mb-2">PLANES Y PRECIOS</p>
+          <h2 class="fs-section-title mb-0">
+            <span class="fs-title-primary d-block">Escala tu operación.</span>
+            <span class="fs-title-muted d-block">Sin costos ocultos.</span>
+          </h2>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Plan Inicial -->
+          <div class="col-12 col-lg-4 reveal-on-scroll">
+            <div class="fs-price-card h-100 d-flex flex-column">
+              <div class="mb-4">
+                <h3 class="fs-plan-name mb-2">Inicial</h3>
+                <p class="fs-plan-desc mb-4">Ideal para pequeños negocios que están organizando su inventario.</p>
+                <div class="fs-plan-price">
+                  <span class="fs-price-amount">$19</span>
+                  <span class="fs-price-period">/mes</span>
+                </div>
+              </div>
+
+              <ul class="fs-plan-features list-unstyled flex-grow-1 mb-4">
+                <li><i class="bi bi-check2"></i><span>Hasta 1,000 productos activos</span></li>
+                <li><i class="bi bi-check2"></i><span>1 punto de venta (POS)</span></li>
+                <li><i class="bi bi-check2"></i><span>Facturación básica en PDF</span></li>
+                <li><i class="bi bi-check2"></i><span>Reportes de ventas mensuales</span></li>
+              </ul>
+
+              <a href="#cta-final" class="btn fs-btn fs-btn-outline w-100 mt-auto">
+                Comenzar con Inicial
+              </a>
+            </div>
+          </div>
+
+          <!-- Plan Profesional (Highlighted) -->
+          <div class="col-12 col-lg-4 reveal-on-scroll">
+            <div class="fs-price-card fs-price-card-featured h-100 d-flex flex-column">
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="fs-plan-name mb-0">Profesional</h3>
+                  <span class="fs-plan-badge">Más popular</span>
+                </div>
+                <p class="fs-plan-desc mb-4">Para tiendas en crecimiento con múltiples canales y equipo de ventas.</p>
+                <div class="fs-plan-price">
+                  <span class="fs-price-amount">$49</span>
+                  <span class="fs-price-period">/mes</span>
+                </div>
+              </div>
+
+              <ul class="fs-plan-features list-unstyled flex-grow-1 mb-4">
+                <li><i class="bi bi-check2"></i><span>Productos y ventas ilimitados</span></li>
+                <li><i class="bi bi-check2"></i><span>Hasta 5 puntos de venta y almacenes</span></li>
+                <li><i class="bi bi-check2"></i><span>Facturación electrónica integrada</span></li>
+                <li><i class="bi bi-check2"></i><span>Control de proveedores y compras</span></li>
+                <li><i class="bi bi-check2"></i><span>Soporte prioritario 24/7</span></li>
+              </ul>
+
+              <a href="#cta-final" class="btn fs-btn fs-btn-inverted w-100 mt-auto">
+                Elegir Profesional
+              </a>
+            </div>
+          </div>
+
+          <!-- Plan Empresarial -->
+          <div class="col-12 col-lg-4 reveal-on-scroll">
+            <div class="fs-price-card h-100 d-flex flex-column">
+              <div class="mb-4">
+                <h3 class="fs-plan-name mb-2">Empresarial</h3>
+                <p class="fs-plan-desc mb-4">Para cadenas y distribuidoras que necesitan control absoluto.</p>
+                <div class="fs-plan-price">
+                  <span class="fs-price-amount">$99</span>
+                  <span class="fs-price-period">/mes</span>
+                </div>
+              </div>
+
+              <ul class="fs-plan-features list-unstyled flex-grow-1 mb-4">
+                <li><i class="bi bi-check2"></i><span>Almacenes y sucursales ilimitadas</span></li>
+                <li><i class="bi bi-check2"></i><span>Integración API y ERP personalizado</span></li>
+                <li><i class="bi bi-check2"></i><span>Multi-moneda y gestión fiscal avanzada</span></li>
+                <li><i class="bi bi-check2"></i><span>Gerente de cuenta dedicado</span></li>
+              </ul>
+
+              <a href="#cta-final" class="btn fs-btn fs-btn-outline w-100 mt-auto">
+                Contactar ventas
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         RESOURCES / BLOG SECTION
+    ========================== -->
+    <section id="recursos" class="fs-section">
+      <div class="container">
+        <div class="mb-5 reveal-on-scroll">
+          <p class="fs-eyebrow mb-2">RECURSOS</p>
+          <h2 class="fs-section-title mb-0">
+            <span class="fs-title-primary d-block">Ideas para el comercio</span>
+            <span class="fs-title-muted d-block">electrónico moderno.</span>
+          </h2>
+        </div>
+
+        <div class="row g-4">
+          <!-- Article 1 -->
+          <div class="col-12 col-md-4 reveal-on-scroll">
+            <a href="#recursos" class="fs-resource-card d-block h-100 text-decoration-none">
+              <div class="fs-resource-cover fs-cover-dark mb-3">
+                <div class="d-flex justify-content-between align-items-start w-100">
+                  <span class="fs-cover-icon"><i class="bi bi-bar-chart-line"></i></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-end w-100 mt-auto">
+                  <span class="fs-cover-tag">INVENTARIO</span>
+                  <div class="fs-cover-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="fs-resource-title">Cómo reducir mermas en tu almacén hasta un 35%</h3>
+            </a>
+          </div>
+
+          <!-- Article 2 -->
+          <div class="col-12 col-md-4 reveal-on-scroll">
+            <a href="#recursos" class="fs-resource-card d-block h-100 text-decoration-none">
+              <div class="fs-resource-cover fs-cover-dark mb-3">
+                <div class="d-flex justify-content-between align-items-start w-100">
+                  <span class="fs-cover-icon"><i class="bi bi-upc-scan"></i></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-end w-100 mt-auto">
+                  <span class="fs-cover-tag">GUÍAS</span>
+                  <div class="fs-cover-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="fs-resource-title">Guía práctica para migrar tu tienda a un POS en la nube</h3>
+            </a>
+          </div>
+
+          <!-- Article 3 -->
+          <div class="col-12 col-md-4 reveal-on-scroll">
+            <a href="#recursos" class="fs-resource-card d-block h-100 text-decoration-none">
+              <div class="fs-resource-cover fs-cover-light mb-3">
+                <div class="d-flex justify-content-between align-items-start w-100">
+                  <span class="fs-cover-icon"><i class="bi bi-receipt-cutoff"></i></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-end w-100 mt-auto">
+                  <span class="fs-cover-tag">FACTURACIÓN</span>
+                  <div class="fs-cover-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="fs-resource-title">Automatización de facturación para equipos en crecimiento</h3>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FINAL DARK CTA BANNER
+    ========================== -->
+    <section id="cta-final" class="fs-cta-section text-center">
+      <div class="fs-cta-pattern" aria-hidden="true"></div>
+      <div class="container position-relative">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8 reveal-on-scroll">
+            <h2 class="fs-cta-title mb-3">
+              ¿Listo para gestionar<br />
+              tu almacén sin errores?
+            </h2>
+            <p class="fs-cta-subtitle mx-auto mb-4">
+              Únete a miles de comercios que ya automatizan su inventario,
+              ventas y facturación con FactuStock.
+            </p>
+            <div class="mb-3">
+              <a href="#precios" id="finalCtaBtn" class="btn fs-btn fs-btn-white fs-btn-lg">
+                <span>Comenzar gratis</span>
+                <i class="bi bi-arrow-right ms-2 fs-btn-arrow"></i>
+              </a>
+            </div>
+            <p class="fs-cta-caption mb-0">Sin tarjeta de crédito &middot; Cancela cuando quieras</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       DARK FOOTER WITH WATERMARK
+  ========================== -->
+  <footer class="fs-footer">
+    <div class="container">
+      <div class="row g-5 pb-5">
+        <!-- Brand Column -->
+        <div class="col-12 col-lg-5">
+          <a href="#inicio" class="fs-footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-3">
+            <span class="fs-logo-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.2" />
+                <rect x="7" y="7" width="10" height="3" fill="currentColor" />
+                <rect x="7" y="13" width="6" height="3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="fw-bold">FactuStock</span>
+          </a>
+          <p class="fs-footer-desc mb-3">
+            Control de inventario y facturación moderna para comercios que escalan con precisión.
+          </p>
+          <p class="fs-footer-copy mb-0">&copy; 2026 FactuStock. Todos los derechos reservados.</p>
+        </div>
+
+        <!-- Links Columns -->
+        <div class="col-6 col-sm-4 col-lg-2 ms-lg-auto">
+          <h4 class="fs-footer-heading">Producto</h4>
+          <ul class="list-unstyled fs-footer-links mb-0">
+            <li><a href="#funciones">Funciones</a></li>
+            <li><a href="#dashboard-preview">Facturación POS</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#recursos">Novedades</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-sm-4 col-lg-2">
+          <h4 class="fs-footer-heading">Compañía</h4>
+          <ul class="list-unstyled fs-footer-links mb-0">
+            <li><a href="#inicio">Acerca de</a></li>
+            <li><a href="#recursos">Blog</a></li>
+            <li><a href="#cta-final">Soporte</a></li>
+            <li><a href="#cta-final">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-sm-4 col-lg-2">
+          <h4 class="fs-footer-heading">Legal</h4>
+          <ul class="list-unstyled fs-footer-links mb-0">
+            <li><a href="#inicio">Privacidad</a></li>
+            <li><a href="#inicio">Términos</a></li>
+            <li><a href="#inicio">Cookies</a></li>
+            <li><a href="#inicio">Seguridad</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Giant Watermark Wordmark -->
+    <div class="fs-footer-watermark" aria-hidden="true">FACTUSTOCK</div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
