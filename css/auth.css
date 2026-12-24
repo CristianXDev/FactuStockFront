@@ -13,7 +13,7 @@
 
 .fs-auth-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 0.4fr);
   min-height: 100vh;
   width: 100%;
 }
@@ -358,73 +358,29 @@
 @media (max-width: 991.98px) {
   .fs-auth-layout {
     grid-template-columns: 1fr;
-    position: relative;
   }
 
   .fs-auth-left {
-    position: relative;
-    z-index: 1;
-    padding: 24px 24px 20px;
+    padding: 24px 28px;
     min-height: 100vh;
-    background-color: transparent;
   }
 
   .fs-auth-content {
-    margin: 24px auto;
-    padding: 28px 24px;
-    border-radius: 18px;
-    border: 1px solid var(--fs-border);
-    background-color: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
-  }
-
-  [data-theme="dark"] .fs-auth-content {
-    background-color: rgba(12, 12, 14, 0.82);
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    margin: auto;
   }
 
   .fs-auth-right {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    border-left: none;
-    pointer-events: none;
-  }
-
-  [data-theme="light"] .fs-auth-right {
-    background-color: var(--fs-bg);
-  }
-
-  [data-theme="dark"] .fs-auth-right {
-    background-color: #09090b;
+    display: none;
   }
 }
 
 @media (max-width: 575.98px) {
   .fs-auth-left {
-    padding: 16px;
-  }
-
-  .fs-auth-content {
-    margin: 16px auto;
-    padding: 22px 18px;
-    border-radius: 16px;
+    padding: 20px;
   }
 
   .fs-auth-title {
-    font-size: 1.9rem;
-  }
-
-  .fs-oauth-grid {
-    gap: 8px;
-  }
-
-  .fs-oauth-btn {
-    padding: 0 8px;
-    font-size: 0.8rem;
+    font-size: 2rem;
   }
 
   .fs-auth-footer {

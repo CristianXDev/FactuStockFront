@@ -161,7 +161,6 @@
   let height = 0;
   let time = 0;
   let rafId = null;
-  const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
 
   function resize() {
     const parent = canvas.parentElement;
@@ -175,41 +174,18 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  canvas.parentElement.addEventListener('mousemove', (e) => {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    pointer.targetX = (e.clientX - rect.left) / rect.width;
-    pointer.targetY = (e.clientY - rect.top) / rect.height;
-  }, { passive: true });
-
-  canvas.parentElement.addEventListener('mouseleave', () => {
-    pointer.targetX = 0.5;
-    pointer.targetY = 0.5;
-  }, { passive: true });
-
   function draw() {
     if (width === 0 || height === 0) return;
 
-    const isMobile = window.innerWidth <= 991;
-    const isDark = htmlEl.getAttribute('data-theme') === 'dark';
-
-    pointer.x += (pointer.targetX - pointer.x) * (isMobile ? 0.03 : 0.09);
-    pointer.y += (pointer.targetY - pointer.y) * (isMobile ? 0.03 : 0.09);
-
-    if (isMobile) {
-      ctx.fillStyle = isDark ? '#09090b' : '#ffffff';
-    } else {
-      ctx.fillStyle = '#09090b';
-    }
+    ctx.fillStyle = '#09090b';
     ctx.fillRect(0, 0, width, height);
 
-    const step = isMobile ? 20 : 14;
+    const step = 14;
     const cols = Math.ceil(width / step) + 1;
     const rows = Math.ceil(height / step) + 1;
-    const cx = width * pointer.x;
-    const cy = height * pointer.y;
-    const maxRadius = isMobile ? step * 0.24 : step * 0.44;
-    const dotRgb = isMobile && !isDark ? '15, 15, 18' : '255, 255, 255';
+    const cx = width * 0.5;
+    const cy = height * 0.5;
+    const maxRadius = step * 0.44;
 
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
@@ -227,21 +203,18 @@
         let energy = (wave1 * 0.34 + wave2 * 0.24 + radial * 0.28 + sweep * 0.14 + 1) * 0.5;
         energy = Math.max(0, Math.min(1, energy));
 
-        // Stronger contrast curve on desktop so peaks pop clearly
-        const contrast = isMobile ? Math.pow(energy, 1.3) : Math.pow(energy, 1.75);
-        const radius = Math.max(isMobile ? 0.9 : 1.0, contrast * maxRadius);
-        const alpha = isMobile
-          ? (isDark ? 0.06 + contrast * 0.26 : 0.05 + contrast * 0.2)
-          : (0.1 + contrast * 0.88);
+        const contrast = Math.pow(energy, 1.75);
+        const radius = Math.max(1.0, contrast * maxRadius);
+        const alpha = 0.1 + contrast * 0.88;
 
-        ctx.fillStyle = `rgba(${dotRgb}, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(px, py, radius, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    time += isMobile ? 0.011 : 0.03;
+    time += 0.03;
     rafId = window.requestAnimationFrame(draw);
   }
 
