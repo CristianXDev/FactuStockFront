@@ -190,17 +190,26 @@
   function draw() {
     if (width === 0 || height === 0) return;
 
-    pointer.x += (pointer.targetX - pointer.x) * 0.06;
-    pointer.y += (pointer.targetY - pointer.y) * 0.06;
+    const isMobile = window.innerWidth <= 991;
+    const isDark = htmlEl.getAttribute('data-theme') === 'dark';
 
-    ctx.fillStyle = '#09090b';
+    pointer.x += (pointer.targetX - pointer.x) * (isMobile ? 0.03 : 0.09);
+    pointer.y += (pointer.targetY - pointer.y) * (isMobile ? 0.03 : 0.09);
+
+    if (isMobile) {
+      ctx.fillStyle = isDark ? '#09090b' : '#ffffff';
+    } else {
+      ctx.fillStyle = '#09090b';
+    }
     ctx.fillRect(0, 0, width, height);
 
-    const step = 12;
+    const step = isMobile ? 20 : 14;
     const cols = Math.ceil(width / step) + 1;
     const rows = Math.ceil(height / step) + 1;
     const cx = width * pointer.x;
     const cy = height * pointer.y;
+    const maxRadius = isMobile ? step * 0.24 : step * 0.44;
+    const dotRgb = isMobile && !isDark ? '15, 15, 18' : '255, 255, 255';
 
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
@@ -210,21 +219,29 @@
         const dy = (py - cy) / Math.max(height, 1);
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        const wave1 = Math.sin((x * 0.16) + (y * 0.12) + time * 1.15);
-        const wave2 = Math.cos((x * 0.09) - (y * 0.15) - time * 0.85);
-        const radial = Math.sin(dist * 11 - time * 1.5);
-        const sweep = Math.sin(((x + y) * 0.08) - time * 0.7);
-        const energy = (wave1 * 0.34 + wave2 * 0.26 + radial * 0.25 + sweep * 0.15 + 1) * 0.5;
+        const wave1 = Math.sin((x * 0.2) + (y * 0.14) + time * 1.45);
+        const wave2 = Math.cos((x * 0.11) - (y * 0.18) - time * 1.05);
+        const radial = Math.sin(dist * 15 - time * 2.1);
+        const sweep = Math.sin(((x + y) * 0.1) - time * 0.9);
 
-        const size = Math.max(1.2, Math.pow(energy, 1.45) * (step - 2.6));
-        const alpha = 0.08 + Math.pow(energy, 1.75) * 0.76;
+        let energy = (wave1 * 0.34 + wave2 * 0.24 + radial * 0.28 + sweep * 0.14 + 1) * 0.5;
+        energy = Math.max(0, Math.min(1, energy));
 
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
-        ctx.fillRect(px - size / 2, py - size / 2, size, size);
+        // Stronger contrast curve on desktop so peaks pop clearly
+        const contrast = isMobile ? Math.pow(energy, 1.3) : Math.pow(energy, 1.75);
+        const radius = Math.max(isMobile ? 0.9 : 1.0, contrast * maxRadius);
+        const alpha = isMobile
+          ? (isDark ? 0.06 + contrast * 0.26 : 0.05 + contrast * 0.2)
+          : (0.1 + contrast * 0.88);
+
+        ctx.fillStyle = `rgba(${dotRgb}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
-    time += 0.022;
+    time += isMobile ? 0.011 : 0.03;
     rafId = window.requestAnimationFrame(draw);
   }
 
