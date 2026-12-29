@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Librería de componentes reutilizables de FactuStock Dashboard con ejemplos en vivo y código listo para copiar y pegar." />
+  <title>Componentes UI — FactuStock Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%230a0a0a'/%3E%3Crect x='7' y='7' width='10' height='3' fill='%23ffffff'/%3E%3Crect x='7' y='13' width='6' height='3' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Shared FactuStock Design System & Dashboard Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+
+  <!-- Early theme hydration -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('factustock-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body class="fs-dash-body">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fs-sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="fs-dash-shell" id="dashShell">
+
+    <!-- =========================
+         LEFT SIDEBAR (Categories)
+    ========================== -->
+    <aside id="dashSidebar" class="fs-sidebar" aria-label="Menú de componentes">
+      <div class="fs-sidebar-header">
+        <a href="dashboard.html" class="fs-brand d-flex align-items-center gap-2 text-decoration-none">
+          <span class="fs-logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2.2" />
+              <rect x="7" y="7" width="10" height="3" fill="currentColor" />
+              <rect x="7" y="13" width="6" height="3" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="fw-bold tracking-tight fs-sidebar-label">FactuStock</span>
+        </a>
+        <button type="button" id="sidebarCollapseBtn" class="fs-sidebar-collapse-btn d-none d-lg-inline-flex" aria-label="Contraer menú lateral" title="Contraer / Expandir">
+          <i class="bi bi-arrow-left-circle"></i>
+        </button>
+        <button type="button" id="sidebarCloseBtn" class="fs-sidebar-collapse-btn d-lg-none" aria-label="Cerrar menú lateral">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="fs-sidebar-nav" aria-label="Categorías de componentes">
+        <div class="fs-sidebar-group-title fs-sidebar-label">Librería UI</div>
+        <ul class="fs-sidebar-menu">
+          <li>
+            <a href="#sec-navegacion" class="fs-sidebar-link active">
+              <i class="bi bi-compass"></i>
+              <span class="fs-sidebar-label">Estructura y nav.</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-kpis" class="fs-sidebar-link">
+              <i class="bi bi-speedometer2"></i>
+              <span class="fs-sidebar-label">KPIs y métricas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-graficas" class="fs-sidebar-link">
+              <i class="bi bi-bar-chart-line"></i>
+              <span class="fs-sidebar-label">Gráficas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-tablas" class="fs-sidebar-link">
+              <i class="bi bi-table"></i>
+              <span class="fs-sidebar-label">Tablas y datos</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-formularios" class="fs-sidebar-link">
+              <i class="bi bi-input-cursor-text"></i>
+              <span class="fs-sidebar-label">Inputs y forms</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-botones" class="fs-sidebar-link">
+              <i class="bi bi-hand-index-thumb"></i>
+              <span class="fs-sidebar-label">Botones y acciones</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-feedback" class="fs-sidebar-link">
+              <i class="bi bi-bell"></i>
+              <span class="fs-sidebar-label">Feedback y alertas</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="fs-sidebar-divider"></div>
+        <div class="fs-sidebar-group-title fs-sidebar-label">Accesos</div>
+        <ul class="fs-sidebar-menu">
+          <li>
+            <a href="dashboard.html" class="fs-sidebar-link">
+              <i class="bi bi-grid"></i>
+              <span class="fs-sidebar-label">Volver al Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="fs-sidebar-link">
+              <i class="bi bi-globe"></i>
+              <span class="fs-sidebar-label">Sitio principal</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="fs-sidebar-footer">
+        <div class="fs-sidebar-divider mt-0"></div>
+        <div class="px-2 py-1 fs-sidebar-label">
+          <div class="small fw-semibold">Monochrome System</div>
+          <div class="fs-profile-email">styles.css + dashboard.css + dashboard.js</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =========================
+         MAIN WORKSPACE
+    ========================== -->
+    <div class="fs-dash-main">
+
+      <!-- TOP NAVBAR -->
+      <header class="fs-dash-navbar">
+        <div class="fs-dash-nav-left">
+          <button type="button" id="mobileMenuBtn" class="btn fs-btn-icon d-lg-none flex-shrink-0" aria-label="Abrir menú lateral">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div class="fs-dash-greeting">
+            <h1 class="fs-dash-title mb-0">Componentes de Dashboard</h1>
+            <p class="fs-dash-subtitle mb-0">Catálogo monocromático listo para copiar y pegar</p>
+          </div>
+        </div>
+
+        <div class="fs-dash-search d-none d-md-flex">
+          <i class="bi bi-search fs-dash-search-icon" aria-hidden="true"></i>
+          <input type="search" id="compSearch" class="fs-dash-search-input" placeholder="Buscar componente (ej. donut, stepper, modal)..." aria-label="Buscar componente" />
+        </div>
+
+        <div class="fs-dash-nav-actions">
+          <button type="button" id="toggleAllCodeBtn" class="btn fs-nav-dd-btn d-none d-sm-inline-flex">
+            <i class="bi bi-code-square me-1"></i>Expandir código
+          </button>
+          <button type="button" class="btn fs-btn-icon theme-toggle-btn" aria-label="Cambiar modo claro u oscuro" title="Cambiar tema">
+            <i class="bi bi-moon-fill theme-icon-moon"></i>
+            <i class="bi bi-sun-fill theme-icon-sun"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Search -->
+      <div class="d-md-none px-3 pb-3">
+        <div class="fs-dash-search w-100">
+          <i class="bi bi-search fs-dash-search-icon" aria-hidden="true"></i>
+          <input type="search" id="compSearchMobile" class="fs-dash-search-input" placeholder="Buscar componente..." aria-label="Buscar componente móvil" />
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <main class="fs-dash-content">
+
+        <!-- Summary Bar -->
+        <div class="fs-doc-summary-bar">
+          <div>
+            <div class="fw-semibold small">Todo unificado en <span class="fs-doc-tag">css/dashboard.css</span> y <span class="fs-doc-tag">js/dashboard.js</span></div>
+            <div class="text-muted" style="font-size:0.78rem;">Cada bloque incluye vista previa interactiva, soporte claro/oscuro y código listo para copiar.</div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="fs-pill-soft"><i class="bi bi-layers"></i><span id="visibleCompCount">0</span> componentes</span>
+            <a href="dashboard.html" class="btn fs-btn fs-btn-outline fs-btn-sm"><i class="bi bi-arrow-left me-1"></i>Dashboard</a>
+          </div>
+        </div>
+
+        <div id="compNoMatch" class="fs-card fs-empty-state d-none mb-4">
+          <i class="bi bi-search fs-3 d-block mb-2"></i>
+          <p class="mb-0">No se encontraron componentes para tu búsqueda.</p>
+        </div>
+
+        <!-- ============================================================
+             1. ESTRUCTURA Y NAVEGACIÓN
+        ============================================================ -->
+        <section class="fs-doc-section" id="sec-navegacion">
+          <div class="fs-doc-section-header">
+            <div>
+              <div class="fs-doc-eyebrow">01 · Categoría</div>
+              <h2 class="fs-doc-section-title">Estructura y navegación</h2>
+              <p class="fs-doc-section-desc">Encabezados, rutas de navegación, pestañas, controles segmentados, pasos y acordeones.</p>
+            </div>
+          </div>
+
+          <!-- Page Header -->
+          <article class="fs-doc-card" data-keywords="header encabezado pagina titulo acciones">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Page Header / Encabezado de sección <span class="fs-doc-tag">.fs-page-header</span></h3>
+                <p class="fs-doc-card-desc">Cabecera reutilizable para vistas internas con título, subtítulo y acciones principales.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="fs-page-header">
+                <div>
+                  <h4 class="fs-page-header-title">Inventario general</h4>
+                  <p class="fs-page-header-subtitle">Administra existencias, precios de venta y alertas de stock bajo.</p>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn fs-btn fs-btn-outline fs-btn-sm"><i class="bi bi-download me-1"></i>Exportar</button>
+                  <button type="button" class="btn fs-btn fs-btn-primary fs-btn-sm"><i class="bi bi-plus-lg me-1"></i>Nuevo producto</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Breadcrumbs -->
+          <article class="fs-doc-card" data-keywords="breadcrumb migas pan ruta navegacion">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Breadcrumbs <span class="fs-doc-tag">.fs-breadcrumb</span></h3>
+                <p class="fs-doc-card-desc">Indica la ubicación actual dentro de la jerarquía de módulos.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <nav aria-label="Breadcrumb">
+                <ol class="fs-breadcrumb">
+                  <li class="fs-breadcrumb-item"><a href="dashboard.html"><i class="bi bi-house-door me-1"></i>Inicio</a></li>
+                  <li class="fs-breadcrumb-item"><a href="#sec-navegacion">Inventario</a></li>
+                  <li class="fs-breadcrumb-item"><a href="#sec-navegacion">Periféricos</a></li>
+                  <li class="fs-breadcrumb-item active" aria-current="page">Teclado Mecánico Pro</li>
+                </ol>
+              </nav>
+            </div>
+          </article>
+
+          <!-- Tabs & Segmented Control -->
+          <div class="row g-3">
+            <div class="col-12 col-xl-7">
+              <article class="fs-doc-card h-100" data-keywords="tabs pestanas navegacion underline">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Tabs (Subrayado) <span class="fs-doc-tag">.fs-tabs-underline</span></h3>
+                    <p class="fs-doc-card-desc">Pestañas monocromáticas compatibles con Bootstrap tab panes.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview">
+                  <ul class="nav fs-tabs-underline mb-3" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabDemo1" type="button" role="tab">Resumen</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabDemo2" type="button" role="tab">Movimientos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabDemo3" type="button" role="tab">Configuración</button>
+                    </li>
+                  </ul>
+                  <div class="tab-content small" style="color: var(--fs-text-secondary);">
+                    <div class="tab-pane fade show active" id="tabDemo1" role="tabpanel">Vista general de métricas y stock disponible del producto.</div>
+                    <div class="tab-pane fade" id="tabDemo2" role="tabpanel">Historial de entradas, salidas y ajustes manuales de inventario.</div>
+                    <div class="tab-pane fade" id="tabDemo3" role="tabpanel">Impuestos, código de barras y umbrales mínimos de alerta.</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-xl-5">
+              <article class="fs-doc-card h-100" data-keywords="segmented control toggle vistas filtro">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Segmented Control <span class="fs-doc-tag">.fs-segmented</span></h3>
+                    <p class="fs-doc-card-desc">Alternador compacto para períodos o modos de vista.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview d-flex flex-column gap-3">
+                  <div class="fs-segmented" role="group" aria-label="Período">
+                    <button type="button" class="fs-segmented-btn active">Hoy</button>
+                    <button type="button" class="fs-segmented-btn">7D</button>
+                    <button type="button" class="fs-segmented-btn">30D</button>
+                    <button type="button" class="fs-segmented-btn">Año</button>
+                  </div>
+                  <div class="fs-segmented" role="group" aria-label="Vista">
+                    <button type="button" class="fs-segmented-btn active"><i class="bi bi-list-ul me-1"></i>Lista</button>
+                    <button type="button" class="fs-segmented-btn"><i class="bi bi-grid me-1"></i>Tarjetas</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Stepper -->
+          <article class="fs-doc-card mt-3" data-keywords="stepper pasos flujo wizard checkout factura">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Stepper de flujo / Pasos <span class="fs-doc-tag">.fs-stepper</span></h3>
+                <p class="fs-doc-card-desc">Ideal para emisión guiada de facturas, importaciones o configuración inicial.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="fs-stepper">
+                <div class="fs-step is-done">
+                  <span class="fs-step-num"><i class="bi bi-check2"></i></span>
+                  <div>
+                    <div class="fs-step-title">Cliente</div>
+                    <div class="fs-step-sub">Datos fiscales</div>
+                  </div>
+                </div>
+                <div class="fs-step-line"></div>
+                <div class="fs-step is-active">
+                  <span class="fs-step-num">2</span>
+                  <div>
+                    <div class="fs-step-title">Productos</div>
+                    <div class="fs-step-sub">Items y precios</div>
+                  </div>
+                </div>
+                <div class="fs-step-line"></div>
+                <div class="fs-step">
+                  <span class="fs-step-num">3</span>
+                  <div>
+                    <div class="fs-step-title">Pago</div>
+                    <div class="fs-step-sub">Método y emisión</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Accordion -->
+          <article class="fs-doc-card" data-keywords="accordion acordeon colapsable faq detalles">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Accordion / Paneles colapsables <span class="fs-doc-tag">.fs-accordion</span></h3>
+                <p class="fs-doc-card-desc">Secciones desplegables para reglas fiscales, preguntas frecuentes o filtros avanzados.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="accordion fs-accordion" id="demoAccordion">
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accOne" aria-expanded="true">
+                      ¿Cómo se calcula el impuesto en facturas mixtas?
+                    </button>
+                  </h2>
+                  <div id="accOne" class="accordion-collapse collapse show" data-bs-parent="#demoAccordion">
+                    <div class="accordion-body">Cada línea aplica su tasa correspondiente antes de consolidar el subtotal gravado y exento.</div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accTwo" aria-expanded="false">
+                      ¿Se puede personalizar la numeración de series?
+                    </button>
+                  </h2>
+                  <div id="accTwo" class="accordion-collapse collapse" data-bs-parent="#demoAccordion">
+                    <div class="accordion-body">Sí, cada sucursal puede manejar prefijos independientes como FAC-, POS- o NC-.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             2. KPIs Y MÉTRICAS
+        ============================================================ -->
+        <section class="fs-doc-section" id="sec-kpis">
+          <div class="fs-doc-section-header">
+            <div>
+              <div class="fs-doc-eyebrow">02 · Categoría</div>
+              <h2 class="fs-doc-section-title">KPIs y métricas</h2>
+              <p class="fs-doc-section-desc">Tarjetas de indicadores, barras de resumen, progreso hacia metas y sparklines.</p>
+            </div>
+          </div>
+
+          <!-- KPI Card -->
+          <article class="fs-doc-card" data-keywords="kpi card indicador metrica tendencia">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">KPI Card <span class="fs-doc-tag">.fs-kpi-card</span></h3>
+                <p class="fs-doc-card-desc">Componente base reutilizado directamente de dashboard.html.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview fs-doc-preview-muted">
+              <div class="row g-3">
+                <div class="col-12 col-sm-6 col-xl-4">
+                  <article class="fs-kpi-card">
+                    <div class="fs-kpi-top">
+                      <span class="fs-kpi-icon" aria-hidden="true"><i class="bi bi-currency-dollar"></i></span>
+                      <span class="fs-kpi-label">Ingresos del mes</span>
+                    </div>
+                    <div class="fs-kpi-bottom">
+                      <span class="fs-kpi-value">$24,850</span>
+                      <span class="fs-kpi-trend fs-trend-up">+12.8%</span>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-4">
+                  <article class="fs-kpi-card">
+                    <div class="fs-kpi-top">
+                      <span class="fs-kpi-icon" aria-hidden="true"><i class="bi bi-receipt"></i></span>
+                      <span class="fs-kpi-label">Facturas emitidas</span>
+                    </div>
+                    <div class="fs-kpi-bottom">
+                      <span class="fs-kpi-value">412</span>
+                      <span class="fs-kpi-trend fs-trend-up">+16.4%</span>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-4">
+                  <article class="fs-kpi-card">
+                    <div class="fs-kpi-top">
+                      <span class="fs-kpi-icon" aria-hidden="true"><i class="bi bi-exclamation-circle"></i></span>
+                      <span class="fs-kpi-label">Alertas de stock</span>
+                    </div>
+                    <div class="fs-kpi-bottom">
+                      <span class="fs-kpi-value">14</span>
+                      <span class="fs-kpi-trend fs-trend-down">-4.8%</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stat Strip -->
+          <article class="fs-doc-card" data-keywords="stat strip barra resumen metricas compactas">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Stat strip / Barra de resumen <span class="fs-doc-tag">.fs-stat-strip</span></h3>
+                <p class="fs-doc-card-desc">Tira horizontal compacta ideal para encabezados de reportes o módulos de caja.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview fs-doc-preview-muted">
+              <div class="fs-stat-strip">
+                <div class="fs-stat-strip-item">
+                  <div class="fs-stat-strip-label">Ventas hoy</div>
+                  <div class="fs-stat-strip-value">$3,420</div>
+                  <div class="fs-stat-strip-meta">38 operaciones</div>
+                </div>
+                <div class="fs-stat-strip-item">
+                  <div class="fs-stat-strip-label">Ticket promedio</div>
+                  <div class="fs-stat-strip-value">$90.00</div>
+                  <div class="fs-stat-strip-meta">+5.2% vs ayer</div>
+                </div>
+                <div class="fs-stat-strip-item">
+                  <div class="fs-stat-strip-label">Por cobrar</div>
+                  <div class="fs-stat-strip-value">$1,850</div>
+                  <div class="fs-stat-strip-meta">6 facturas abiertas</div>
+                </div>
+                <div class="fs-stat-strip-item">
+                  <div class="fs-stat-strip-label">Margen neto</div>
+                  <div class="fs-stat-strip-value">28.4%</div>
+                  <div class="fs-stat-strip-meta">Meta: 30%</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Progress Card & Sparkline -->
+          <div class="row g-3">
+            <div class="col-12 col-xl-6">
+              <article class="fs-doc-card h-100" data-keywords="progress card barra meta objetivo porcentaje">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Progress Card / Barra de meta <span class="fs-doc-tag">.fs-progress-card</span></h3>
+                    <p class="fs-doc-card-desc">Seguimiento visual de objetivos mensuales o uso de capacidad.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview fs-doc-preview-muted d-flex flex-column gap-3">
+                  <div class="fs-progress-card">
+                    <div class="d-flex justify-content-between align-items-baseline mb-2">
+                      <span class="fw-semibold small">Meta de facturación mensual</span>
+                      <span class="small fw-bold">78%</span>
+                    </div>
+                    <div class="fs-progress-track mb-2">
+                      <div class="fs-progress-fill" style="width: 78%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted" style="font-size:0.74rem;">
+                      <span>$24,850 facturados</span>
+                      <span>Objetivo: $32,000</span>
+                    </div>
+                  </div>
+                  <div class="fs-progress-card">
+                    <div class="d-flex justify-content-between align-items-baseline mb-2">
+                      <span class="fw-semibold small">Capacidad de almacén</span>
+                      <span class="small fw-bold">62%</span>
+                    </div>
+                    <div class="fs-progress-track">
+                      <div class="fs-progress-fill fs-progress-fill-muted" style="width: 62%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-xl-6">
+              <article class="fs-doc-card h-100" data-keywords="sparkline mini grafica tendencia svg">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Sparkline <span class="fs-doc-tag">.fs-spark-card</span></h3>
+                    <p class="fs-doc-card-desc">Tendencia compacta SVG adaptable a modo claro y oscuro.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview fs-doc-preview-muted d-flex flex-column gap-3">
+                  <div class="fs-spark-card">
+                    <div>
+                      <div class="fs-stat-strip-label">Ventas últimos 10 días</div>
+                      <div class="fs-stat-strip-value">$9,840</div>
+                      <div class="fs-stat-strip-meta">+18.2% respecto al ciclo previo</div>
+                    </div>
+                    <svg class="fs-spark-svg" viewBox="0 0 112 40" fill="none" aria-hidden="true">
+                      <path d="M2 34 L16 28 L30 30 L44 18 L58 22 L72 12 L86 16 L100 6 L110 9 L110 38 L2 38 Z" fill="var(--fs-text)" fill-opacity="0.08" />
+                      <path d="M2 34 L16 28 L30 30 L44 18 L58 22 L72 12 L86 16 L100 6 L110 9" stroke="var(--fs-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div class="fs-spark-card">
+                    <div>
+                      <div class="fs-stat-strip-label">Devoluciones semanales</div>
+                      <div class="fs-stat-strip-value">1.2%</div>
+                      <div class="fs-stat-strip-meta">-0.4 pts esta semana</div>
+                    </div>
+                    <svg class="fs-spark-svg" viewBox="0 0 112 40" fill="none" aria-hidden="true">
+                      <path d="M2 10 L18 14 L34 12 L50 20 L66 18 L82 26 L98 28 L110 32" stroke="var(--fs-text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" />
+                    </svg>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             3. GRÁFICAS
+        ============================================================ -->
+        <section class="fs-doc-section" id="sec-graficas">
+          <div class="fs-doc-section-header">
+            <div>
+              <div class="fs-doc-eyebrow">03 · Categoría</div>
+              <h2 class="fs-doc-section-title">Gráficas</h2>
+              <p class="fs-doc-section-desc">Visualizaciones monocromáticas en SVG/HTML puro, sin dependencias externas pesadas.</p>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <!-- Area Chart -->
+            <div class="col-12 col-xl-6">
+              <article class="fs-doc-card h-100" data-keywords="area chart grafica area svg ingresos">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Area Chart <span class="fs-doc-tag">.fs-svg-chart</span></h3>
+                    <p class="fs-doc-card-desc">Curva con degradado vertical monocromático.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview">
+                  <div class="fs-svg-chart-box">
+                    <svg class="fs-svg-chart" viewBox="0 0 460 190" role="img" aria-label="Gráfica de área de ingresos">
+                      <defs>
+                        <linearGradient id="fsAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="var(--fs-text)" stop-opacity="0.22" />
+                          <stop offset="100%" stop-color="var(--fs-text)" stop-opacity="0.01" />
+                        </linearGradient>
+                      </defs>
+                      <line class="fs-svg-grid-line" x1="36" y1="24" x2="448" y2="24" />
+                      <line class="fs-svg-grid-line" x1="36" y1="68" x2="448" y2="68" />
+                      <line class="fs-svg-grid-line" x1="36" y1="112" x2="448" y2="112" />
+                      <line class="fs-svg-grid-line" x1="36" y1="156" x2="448" y2="156" />
+                      <path d="M36 130 C90 120, 110 86, 156 92 C202 98, 224 54, 272 60 C320 66, 344 38, 392 42 C416 44, 434 28, 448 26 L448 156 L36 156 Z" fill="url(#fsAreaGrad)" />
+                      <path d="M36 130 C90 120, 110 86, 156 92 C202 98, 224 54, 272 60 C320 66, 344 38, 392 42 C416 44, 434 28, 448 26" fill="none" stroke="var(--fs-text)" stroke-width="2.2" />
+                      <text class="fs-svg-axis-label" x="36" y="176">Ene</text>
+                      <text class="fs-svg-axis-label" x="150" y="176">Mar</text>
+                      <text class="fs-svg-axis-label" x="264" y="176">May</text>
+                      <text class="fs-svg-axis-label" x="380" y="176">Jul</text>
+                      <text class="fs-svg-axis-label" x="430" y="176">Sep</text>
+                    </svg>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Line Chart -->
+            <div class="col-12 col-xl-6">
+              <article class="fs-doc-card h-100" data-keywords="line chart grafica lineas comparativa">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Line Chart (Multi-serie) <span class="fs-doc-tag">.fs-svg-chart</span></h3>
+                    <p class="fs-doc-card-desc">Compara facturado vs proyectado con trazo sólido y punteado.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview">
+                  <div class="fs-chart-legend mb-2">
+                    <span class="fs-legend-item"><span class="fs-legend-dot fs-dot-primary"></span>Facturado</span>
+                    <span class="fs-legend-item"><span class="fs-legend-dot fs-dot-secondary"></span>Proyectado</span>
+                  </div>
+                  <svg class="fs-svg-chart" viewBox="0 0 460 175" role="img" aria-label="Gráfica de líneas comparativa">
+                    <line class="fs-svg-grid-line" x1="20" y1="20" x2="448" y2="20" />
+                    <line class="fs-svg-grid-line" x1="20" y1="62" x2="448" y2="62" />
+                    <line class="fs-svg-grid-line" x1="20" y1="104" x2="448" y2="104" />
+                    <line class="fs-svg-grid-line" x1="20" y1="146" x2="448" y2="146" />
+                    <polyline points="20,118 96,102 172,108 248,78 324,84 400,56 448,48" fill="none" stroke="var(--fs-heading-muted)" stroke-width="2" stroke-dasharray="5 5" />
+                    <polyline points="20,130 96,90 172,96 248,54 324,62 400,32 448,26" fill="none" stroke="var(--fs-text)" stroke-width="2.2" />
+                    <circle cx="248" cy="54" r="4" fill="var(--fs-text)" />
+                    <circle cx="400" cy="32" r="4" fill="var(--fs-text)" />
+                    <text class="fs-svg-axis-label" x="20" y="166">S1</text>
+                    <text class="fs-svg-axis-label" x="166" y="166">S3</text>
+                    <text class="fs-svg-axis-label" x="318" y="166">S5</text>
+                    <text class="fs-svg-axis-label" x="434" y="166">S7</text>
+                  </svg>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Bar / Column Chart -->
+          <article class="fs-doc-card mt-3" data-keywords="bar column chart grafica barras tooltip">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Bar / Column Chart <span class="fs-doc-tag">.fs-chart-wrap</span></h3>
+                <p class="fs-doc-card-desc">Mismo estilo de barras degradadas con tooltip dinámico de dashboard.html.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="fs-chart-wrap" style="height: 210px;" role="img" aria-label="Gráfico de columnas semanal">
+                <div class="fs-chart-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <div class="fs-chart-bars" id="compBarChart"></div>
+                <div class="fs-chart-tooltip" id="compBarTooltip" role="tooltip"></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="row g-3">
+            <!-- Horizontal Stacked Bar -->
+            <div class="col-12 col-xl-6">
+              <article class="fs-doc-card h-100" data-keywords="barras apiladas horizontales stacked bar distribucion">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Barras apiladas horizontales <span class="fs-doc-tag">.fs-stacked-bar</span></h3>
+                    <p class="fs-doc-card-desc">Distribución proporcional por canal o método de pago.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview d-flex flex-column gap-3">
+                  <div>
+                    <div class="d-flex justify-content-between small mb-2">
+                      <span class="fw-semibold">Ingresos por método de pago</span>
+                      <span class="text-muted">$24,850</span>
+                    </div>
+                    <div class="fs-stacked-bar" role="img" aria-label="45% Tarjeta, 30% Transferencia, 15% Efectivo, 10% Crédito">
+                      <div class="fs-stacked-seg fs-seg-1" style="width: 45%;" title="Tarjeta: 45%"></div>
+                      <div class="fs-stacked-seg fs-seg-2" style="width: 30%;" title="Transferencia: 30%"></div>
+                      <div class="fs-stacked-seg fs-seg-3" style="width: 15%;" title="Efectivo: 15%"></div>
+                      <div class="fs-stacked-seg fs-seg-4" style="width: 10%;" title="Crédito: 10%"></div>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-wrap gap-3 small" style="color: var(--fs-text-secondary);">
+                    <span class="fs-legend-item"><span class="fs-legend-dot fs-seg-1"></span>Tarjeta (45%)</span>
+                    <span class="fs-legend-item"><span class="fs-legend-dot fs-seg-2"></span>Transferencia (30%)</span>
+                    <span class="fs-legend-item"><span class="fs-legend-dot fs-seg-3"></span>Efectivo (15%)</span>
+                    <span class="fs-legend-item"><span class="fs-legend-dot fs-seg-4"></span>Crédito (10%)</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Donut / Ring Chart -->
+            <div class="col-12 col-xl-6">
+              <article class="fs-doc-card h-100" data-keywords="donut ring chart dona anillo svg">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Donut / Ring Chart <span class="fs-doc-tag">.fs-donut-wrap</span></h3>
+                    <p class="fs-doc-card-desc">Pasa el cursor por cada segmento para actualizar el valor central.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview">
+                  <div class="fs-donut-wrap">
+                    <div class="fs-donut-svg-wrap">
+                      <svg viewBox="0 0 120 120" width="168" height="168" style="transform: rotate(-90deg);">
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--fs-surface-alt)" stroke-width="14" />
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--fs-text)" stroke-width="14" stroke-dasharray="144.5 289" stroke-dashoffset="0" data-donut-val="$12.4k" data-donut-label="POS Tienda" style="cursor:pointer" />
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--fs-text-secondary)" stroke-width="14" stroke-dasharray="86.7 289" stroke-dashoffset="-144.5" data-donut-val="$7.4k" data-donut-label="Mayoristas" style="cursor:pointer" />
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="var(--fs-heading-muted)" stroke-width="14" stroke-dasharray="57.8 289" stroke-dashoffset="-231.2" data-donut-val="$5.0k" data-donut-label="En línea" style="cursor:pointer" />
+                      </svg>
+                      <div class="fs-donut-center">
+                        <span class="fs-donut-total" id="compDonutTotal">$24.8k</span>
+                        <span class="fs-donut-sub" id="compDonutSub">Total mes</span>
+                      </div>
+                    </div>
+                    <div class="fs-donut-legend">
+                      <div class="fs-donut-legend-row"><span class="fs-legend-item"><span class="fs-legend-dot fs-seg-1"></span>POS Tienda</span><span class="fw-semibold">50%</span></div>
+                      <div class="fs-donut-legend-row"><span class="fs-legend-item"><span class="fs-legend-dot fs-seg-2"></span>Mayoristas</span><span class="fw-semibold">30%</span></div>
+                      <div class="fs-donut-legend-row"><span class="fs-legend-item"><span class="fs-legend-dot fs-seg-3"></span>En línea</span><span class="fw-semibold">20%</span></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Heatmap -->
+          <article class="fs-doc-card mt-3" data-keywords="heatmap matriz actividad calendario intensidad">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Heatmap / Matriz de actividad <span class="fs-doc-tag">.fs-heatmap-grid</span></h3>
+                <p class="fs-doc-card-desc">Visualiza densidad diaria de facturación o movimientos de stock.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="fs-heatmap-wrap">
+                <div class="fs-heatmap-grid" id="compHeatmapGrid" aria-label="Matriz de actividad de 14 semanas"></div>
+              </div>
+              <div class="d-flex align-items-center justify-content-end gap-2 mt-2 small text-muted">
+                <span>Menos</span>
+                <span class="fs-heat-cell fs-heat-0"></span>
+                <span class="fs-heat-cell fs-heat-1"></span>
+                <span class="fs-heat-cell fs-heat-2"></span>
+                <span class="fs-heat-cell fs-heat-3"></span>
+                <span class="fs-heat-cell fs-heat-4"></span>
+                <span>Más</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             4. TABLAS Y DATOS
+        ============================================================ -->
+        <section class="fs-doc-section" id="sec-tablas">
+          <div class="fs-doc-section-header">
+            <div>
+              <div class="fs-doc-eyebrow">04 · Categoría</div>
+              <h2 class="fs-doc-section-title">Tablas y datos</h2>
+              <p class="fs-doc-section-desc">Data table con toolbar, chips de filtros activos, selector de columnas, paginación, skeleton, empty state y timeline.</p>
+            </div>
+          </div>
+
+          <!-- Complete Interactive Data Table -->
+          <article class="fs-doc-card" data-keywords="data table tabla filtros toolbar chips columnas paginacion ordenar">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Data Table + Filter Toolbar + Chips + Columnas + Paginación <span class="fs-doc-tag">.fs-table</span></h3>
+                <p class="fs-doc-card-desc">Haz clic en los encabezados para ordenar, oculta columnas o prueba Skeleton / Empty State.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview p-0">
+              <!-- Filter Toolbar -->
+              <div class="fs-filter-toolbar">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <div class="fs-search-box" style="min-width: 220px;">
+                    <i class="bi bi-search fs-search-lead"></i>
+                    <input type="search" class="fs-input" placeholder="Filtrar facturas..." style="padding-right: 12px;" />
+                  </div>
+                  <!-- Selector de columnas -->
+                  <div class="dropdown">
+                    <button type="button" class="btn fs-nav-dd-btn dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                      <i class="bi bi-layout-three-columns me-1"></i>Columnas
+                    </button>
+                    <div class="dropdown-menu fs-dropdown-menu p-2">
+                      <label class="fs-check w-100 px-2 py-1"><input class="fs-check-input" type="checkbox" checked data-toggle-col="1" /> Cliente</label>
+                      <label class="fs-check w-100 px-2 py-1"><input class="fs-check-input" type="checkbox" checked data-toggle-col="2" /> Estado</label>
+                      <label class="fs-check w-100 px-2 py-1"><input class="fs-check-input" type="checkbox" checked data-toggle-col="3" /> Total</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <button type="button" class="btn fs-btn fs-btn-outline fs-btn-sm" id="toggleSkeletonBtn">Skeleton</button>
+                  <button type="button" class="btn fs-btn fs-btn-outline fs-btn-sm" id="toggleEmptyBtn">Empty state</button>
+                </div>
+              </div>
+
+              <!-- Active Filter Chips -->
+              <div class="px-3 py-2 border-bottom fs-border-color d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="fs-filter-chips">
+                  <span class="small text-muted me-1">Filtros:</span>
+                  <span class="fs-filter-chip">Estado: Pagada <button type="button" class="fs-filter-chip-remove" aria-label="Quitar"><i class="bi bi-x"></i></button></span>
+                  <span class="fs-filter-chip">Sucursal: Principal <button type="button" class="fs-filter-chip-remove" aria-label="Quitar"><i class="bi bi-x"></i></button></span>
+                  <span class="fs-filter-chip">Diciembre 2026 <button type="button" class="fs-filter-chip-remove" aria-label="Quitar"><i class="bi bi-x"></i></button></span>
+                </div>
+              </div>
+
+              <!-- Table -->
+              <div class="table-responsive" id="demoDataTable">
+                <table class="table fs-table mb-0">
+                  <thead>
+                    <tr>
+                      <th><button type="button" class="fs-sort-btn" data-sort-col="0">Factura <i class="bi bi-arrow-down-up"></i></button></th>
+                      <th><button type="button" class="fs-sort-btn" data-sort-col="1">Cliente <i class="bi bi-arrow-down-up"></i></button></th>
+                      <th>Estado</th>
+                      <th><button type="button" class="fs-sort-btn" data-sort-col="3" data-sort-type="num">Total <i class="bi bi-arrow-down-up"></i></button></th>
+                    </tr>
+                  </thead>
+                  <tbody id="demoDataTableBody">
+                    <tr><td class="fw-medium">FAC-1052</td><td>Tienda Norte</td><td><span class="fs-status-badge fs-badge-high">Pagada</span></td><td>$1,240.00</td></tr>
+                    <tr><td class="fw-medium">FAC-1051</td><td>Comercial Delta</td><td><span class="fs-status-badge fs-badge-mid">Pendiente</span></td><td>$890.50</td></tr>
+                    <tr><td class="fw-medium">FAC-1050</td><td>Distribuidora Vega</td><td><span class="fs-status-badge fs-badge-low">Borrador</span></td><td>$2,410.00</td></tr>
+                    <tr><td class="fw-medium">FAC-1049</td><td>Mercado Central</td><td><span class="fs-status-badge fs-badge-high">Pagada</span></td><td>$530.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Skeleton Preview -->
+              <div id="demoTableSkeleton" class="p-3 d-none">
+                <div class="d-flex flex-column gap-3">
+                  <div class="d-flex gap-3"><span class="fs-skeleton" style="height:16px;width:22%"></span><span class="fs-skeleton" style="height:16px;width:30%"></span><span class="fs-skeleton" style="height:16px;width:18%"></span><span class="fs-skeleton" style="height:16px;width:20%"></span></div>
+                  <div class="d-flex gap-3"><span class="fs-skeleton" style="height:16px;width:22%"></span><span class="fs-skeleton" style="height:16px;width:30%"></span><span class="fs-skeleton" style="height:16px;width:18%"></span><span class="fs-skeleton" style="height:16px;width:20%"></span></div>
+                  <div class="d-flex gap-3"><span class="fs-skeleton" style="height:16px;width:22%"></span><span class="fs-skeleton" style="height:16px;width:30%"></span><span class="fs-skeleton" style="height:16px;width:18%"></span><span class="fs-skeleton" style="height:16px;width:20%"></span></div>
+                </div>
+              </div>
+
+              <!-- Empty State Preview -->
+              <div id="demoTableEmpty" class="fs-empty-state d-none">
+                <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                <div class="fw-semibold mb-1" style="color: var(--fs-text);">Sin facturas registradas</div>
+                <p class="small mb-3">Aún no hay operaciones que coincidan con los filtros activos.</p>
+                <button type="button" class="btn fs-btn fs-btn-primary fs-btn-sm">Crear primera factura</button>
+              </div>
+
+              <!-- Pagination -->
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 px-3 py-3 border-top fs-border-color">
+                <span class="small text-muted">Mostrando 1–4 de 48 registros</span>
+                <ul class="fs-pagination">
+                  <li><button type="button" class="fs-page-btn" disabled aria-label="Anterior"><i class="bi bi-chevron-left"></i></button></li>
+                  <li><button type="button" class="fs-page-btn active">1</button></li>
+                  <li><button type="button" class="fs-page-btn">2</button></li>
+                  <li><button type="button" class="fs-page-btn">3</button></li>
+                  <li><button type="button" class="fs-page-btn" aria-label="Siguiente"><i class="bi bi-chevron-right"></i></button></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <div class="row g-3">
+            <!-- Skeleton Loader Card -->
+            <div class="col-12 col-xl-4">
+              <article class="fs-doc-card h-100" data-keywords="skeleton loader carga shimmer placeholder">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Skeleton loader <span class="fs-doc-tag">.fs-skeleton</span></h3>
+                    <p class="fs-doc-card-desc">Placeholder animado mientras cargan datos.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview d-flex flex-column gap-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="fs-skeleton fs-skeleton-circle" style="width:40px;height:40px;flex-shrink:0;"></span>
+                    <div class="flex-grow-1 d-flex flex-column gap-2">
+                      <span class="fs-skeleton" style="height:12px;width:65%;"></span>
+                      <span class="fs-skeleton" style="height:10px;width:45%;"></span>
+                    </div>
+                  </div>
+                  <span class="fs-skeleton" style="height:64px;width:100%;"></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Empty State Card -->
+            <div class="col-12 col-xl-4">
+              <article class="fs-doc-card h-100" data-keywords="empty state vacio sin resultados">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Empty state <span class="fs-doc-tag">.fs-empty-state</span></h3>
+                    <p class="fs-doc-card-desc">Estado vacío con icono, mensaje y acción.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview">
+                  <div class="fs-empty-state py-3">
+                    <i class="bi bi-box-seam fs-3 d-block mb-2"></i>
+                    <div class="fw-semibold mb-1" style="color: var(--fs-text);">Catálogo vacío</div>
+                    <p class="small mb-3">Agrega tu primer producto para empezar a facturar.</p>
+                    <button type="button" class="btn fs-btn fs-btn-primary fs-btn-sm">Agregar producto</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Timeline -->
+            <div class="col-12 col-xl-4">
+              <article class="fs-doc-card h-100" data-keywords="timeline historial actividad eventos">
+                <div class="fs-doc-card-head">
+                  <div>
+                    <h3 class="fs-doc-card-title">Timeline <span class="fs-doc-tag">.fs-timeline</span></h3>
+                    <p class="fs-doc-card-desc">Extra útil para auditar movimientos recientes.</p>
+                  </div>
+                  <div class="fs-doc-actions"></div>
+                </div>
+                <div class="fs-doc-preview">
+                  <ul class="fs-timeline">
+                    <li class="fs-timeline-item">
+                      <span class="fs-timeline-dot"><i class="bi bi-receipt"></i></span>
+                      <div><div class="small fw-semibold">Factura #1052 emitida</div><div class="text-muted" style="font-size:0.74rem;">Hace 10 min · Cristian</div></div>
+                    </li>
+                    <li class="fs-timeline-item">
+                      <span class="fs-timeline-dot"><i class="bi bi-box-arrow-in-down"></i></span>
+                      <div><div class="small fw-semibold">Ingreso de lote +40 und.</div><div class="text-muted" style="font-size:0.74rem;">Hace 1 h · Ana Morales</div></div>
+                    </li>
+                    <li class="fs-timeline-item">
+                      <span class="fs-timeline-dot"><i class="bi bi-person-plus"></i></span>
+                      <div><div class="small fw-semibold">Cliente registrado</div><div class="text-muted" style="font-size:0.74rem;">Hace 3 h · Distribuidora Vega</div></div>
+                    </li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             5. CONTROLES, INPUTS Y FORMULARIOS
+        ============================================================ -->
+        <section class="fs-doc-section" id="sec-formularios">
+          <div class="fs-doc-section-header">
+            <div>
+              <div class="fs-doc-eyebrow">05 · Categoría</div>
+              <h2 class="fs-doc-section-title">Controles, inputs y formularios</h2>
+              <p class="fs-doc-section-desc">Todos los campos de entrada, selectores, fechas, interruptores, stepper numérico y dropzone.</p>
+            </div>
+          </div>
+
+          <!-- Text input, Search input, Prefix/Suffix -->
+          <article class="fs-doc-card" data-keywords="text input search buscar prefijo sufijo formulario">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Text input, Search input &amp; Prefijo / Sufijo <span class="fs-doc-tag">.fs-input</span></h3>
+                <p class="fs-doc-card-desc">Incluye estado normal, deshabilitado, error, buscador limpiable y adornos laterales.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="row g-3">
+                <div class="col-12 col-md-4">
+                  <label class="fs-label" for="demoText">Nombre del producto</label>
+                  <input type="text" id="demoText" class="fs-input" placeholder="Ej. Teclado Mecánico Pro" />
+                  <div class="fs-helper">Visible en facturas y terminal POS.</div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="fs-label" for="demoTextErr">Código SKU (Error)</label>
+                  <input type="text" id="demoTextErr" class="fs-input is-invalid" value="SKU-00" />
+                  <div class="fs-helper">Este SKU ya se encuentra registrado.</div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="fs-label" for="demoTextDis">Deshabilitado</label>
+                  <input type="text" id="demoTextDis" class="fs-input" value="Auto-generado" disabled />
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="fs-label" for="demoClearSearch">Search input (con limpiar y atajo)</label>
+                  <div class="fs-search-box">
+                    <i class="bi bi-search fs-search-lead"></i>
+                    <input type="search" id="demoClearSearch" class="fs-input" placeholder="Buscar cliente o SKU..." />
+                    <span class="fs-search-kbd">⌘K</span>
+                    <button type="button" id="demoClearSearchBtn" class="fs-search-clear d-none" aria-label="Limpiar"><i class="bi bi-x-lg"></i></button>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="fs-label" for="demoPrefix">Input con prefijo y sufijo</label>
+                  <div class="fs-input-group">
+                    <span class="fs-input-addon is-prefix">$</span>
+                    <input type="number" id="demoPrefix" class="fs-input" value="149.90" />
+                    <span class="fs-input-addon is-suffix">USD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Textarea, Select, Combobox -->
+          <article class="fs-doc-card" data-keywords="textarea select dropdown combobox busqueda">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Textarea, Select &amp; Combobox con búsqueda <span class="fs-doc-tag">.fs-combobox</span></h3>
+                <p class="fs-doc-card-desc">Área de texto con contador, selector nativo y combobox filtrable en tiempo real.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="row g-3">
+                <div class="col-12 col-md-4">
+                  <div class="d-flex justify-content-between">
+                    <label class="fs-label" for="demoTextarea">Notas de factura</label>
+                    <span class="fs-helper mt-0" id="demoCharCount">0/160</span>
+                  </div>
+                  <textarea id="demoTextarea" class="fs-textarea" rows="3" maxlength="160" placeholder="Condiciones de entrega o garantía..."></textarea>
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="fs-label" for="demoSelect">Select / Dropdown</label>
+                  <select id="demoSelect" class="fs-select">
+                    <option selected>Sucursal Principal</option>
+                    <option>Tienda Centro</option>
+                    <option>Almacén Norte</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="fs-label" for="demoComboInput">Combobox con búsqueda</label>
+                  <div class="fs-combobox">
+                    <input type="text" id="demoComboInput" class="fs-input" placeholder="Buscar cliente..." autocomplete="off" />
+                    <div id="demoComboList" class="fs-combobox-list d-none">
+                      <button type="button" class="fs-combobox-option" data-value="Tienda Norte">Tienda Norte</button>
+                      <button type="button" class="fs-combobox-option" data-value="Comercial Delta">Comercial Delta</button>
+                      <button type="button" class="fs-combobox-option" data-value="Distribuidora Vega">Distribuidora Vega</button>
+                      <button type="button" class="fs-combobox-option" data-value="Mercado Central">Mercado Central</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Date, Date Range, Time, Numeric Stepper -->
+          <article class="fs-doc-card" data-keywords="date picker range fecha hora time stepper numerico">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Date / Range Picker, Time Picker &amp; Stepper numérico <span class="fs-doc-tag">.fs-num-stepper</span></h3>
+                <p class="fs-doc-card-desc">Controles temporales y contador numérico (- / +) listo para carritos POS.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-sm-6 col-xl-3">
+                  <label class="fs-label" for="demoDate">Fecha de emisión</label>
+                  <input type="date" id="demoDate" class="fs-input" value="2026-12-28" />
+                </div>
+                <div class="col-12 col-sm-6 col-xl-4">
+                  <label class="fs-label">Rango de fechas</label>
+                  <div class="d-flex align-items-center gap-2">
+                    <input type="date" class="fs-input" value="2026-12-01" aria-label="Desde" />
+                    <span class="text-muted small">—</span>
+                    <input type="date" class="fs-input" value="2026-12-28" aria-label="Hasta" />
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-2">
+                  <label class="fs-label" for="demoTime">Hora de corte</label>
+                  <input type="time" id="demoTime" class="fs-input" value="18:30" />
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3">
+                  <label class="fs-label">Cantidad (Stepper - / +)</label>
+                  <div class="fs-num-stepper">
+                    <button type="button" class="fs-num-stepper-btn" data-step="-1" aria-label="Disminuir">−</button>
+                    <input type="number" class="fs-num-stepper-input" value="4" min="1" max="99" aria-label="Cantidad" />
+                    <button type="button" class="fs-num-stepper-btn" data-step="1" aria-label="Aumentar">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Checkbox, Radio Card, Switch -->
+          <article class="fs-doc-card" data-keywords="checkbox radio card switch toggle interruptor">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Checkbox, Radio button / Radio card &amp; Switch <span class="fs-doc-tag">.fs-radio-card</span></h3>
+                <p class="fs-doc-card-desc">Selección simple, múltiple e interruptores binarios monocromáticos.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="row g-4">
+                <div class="col-12 col-md-4 d-flex flex-column gap-2">
+                  <div class="fs-label">Checkboxes</div>
+                  <label class="fs-check"><input type="checkbox" class="fs-check-input" checked /> Incluir IVA en precio</label>
+                  <label class="fs-check"><input type="checkbox" class="fs-check-input" /> Enviar copia por correo</label>
+                  <label class="fs-check"><input type="checkbox" class="fs-check-input" disabled /> Deshabilitado</label>
+                </div>
+                <div class="col-12 col-md-4 d-flex flex-column gap-2">
+                  <div class="fs-label">Switches / Toggles</div>
+                  <label class="fs-switch"><input type="checkbox" class="fs-switch-input" checked /> Alertas de stock bajo</label>
+                  <label class="fs-switch"><input type="checkbox" class="fs-switch-input" /> Sincronización automática</label>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="fs-label">Radio cards</div>
+                  <div class="d-flex flex-column gap-2">
+                    <label class="fs-radio-card">
+                      <input type="radio" name="payPlan" class="fs-check-input mt-1" checked />
+                      <div><div class="small fw-semibold">Contado</div><div class="text-muted" style="font-size:0.74rem;">Cobro inmediato en POS</div></div>
+                    </label>
+                    <label class="fs-radio-card">
+                      <input type="radio" name="payPlan" class="fs-check-input mt-1" />
+                      <div><div class="small fw-semibold">Crédito 30 días</div><div class="text-muted" style="font-size:0.74rem;">Cuenta por cobrar</div></div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- File Upload / Dropzone -->
+          <article class="fs-doc-card" data-keywords="file upload dropzone subir archivos drag drop">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">File upload / Dropzone <span class="fs-doc-tag">.fs-dropzone</span></h3>
+                <p class="fs-doc-card-desc">Zona interactiva para arrastrar y soltar archivos CSV, PDF o imágenes.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview">
+              <div class="fs-dropzone" id="demoDropzone">
+                <input type="file" id="demoFileInput" class="d-none" multiple />
+                <div class="fs-dropzone-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+                <div class="fw-semibold small mb-1">Arrastra archivos aquí o haz clic para seleccionar</div>
+                <div class="text-muted" style="font-size:0.75rem;">CSV, XLSX, PDF o PNG hasta 10 MB</div>
+              </div>
+              <div id="demoFileList" class="d-flex flex-column gap-2 mt-3"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             6. BOTONES Y ACCIONES
+        ============================================================ -->
+        <section class="fs-doc-section" id="sec-botones">
+          <div class="fs-doc-section-header">
+            <div>
+              <div class="fs-doc-eyebrow">06 · Categoría</div>
+              <h2 class="fs-doc-section-title">Botones y acciones</h2>
+              <p class="fs-doc-section-desc">Jerarquía completa de botones monocromáticos, split button, iconos, dropdown de acciones y estado de carga.</p>
+            </div>
+          </div>
+
+          <article class="fs-doc-card" data-keywords="button boton primary secondary ghost destructive loading">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Primary, Secondary, Ghost, Destructive &amp; Loading <span class="fs-doc-tag">.fs-btn</span></h3>
+                <p class="fs-doc-card-desc">Variantes principales y tamaños compatibles con el sistema de botones de styles.css.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview d-flex flex-wrap align-items-center gap-2">
+              <button type="button" class="btn fs-btn fs-btn-primary fs-btn-md">Primary</button>
+              <button type="button" class="btn fs-btn fs-btn-secondary fs-btn-md">Secondary</button>
+              <button type="button" class="btn fs-btn fs-btn-outline fs-btn-md">Outline</button>
+              <button type="button" class="btn fs-btn fs-btn-ghost fs-btn-md">Ghost</button>
+              <button type="button" class="btn fs-btn fs-btn-destructive fs-btn-md"><i class="bi bi-trash3 me-1"></i>Destructive</button>
+              <button type="button" class="btn fs-btn fs-btn-primary fs-btn-md" disabled>
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Guardando...
+              </button>
+            </div>
+          </article>
+
+          <article class="fs-doc-card" data-keywords="split button icon button dropdown menu acciones">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Split button, Icon button &amp; Dropdown de acciones <span class="fs-doc-tag">.fs-split-btn</span></h3>
+                <p class="fs-doc-card-desc">Acciones compuestas y menús contextuales para filas de tabla o barras superiores.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview d-flex flex-wrap align-items-center gap-3">
+              <!-- Split Button -->
+              <div class="btn-group fs-split-btn">
+                <button type="button" class="btn fs-btn fs-btn-primary fs-btn-md" data-toast="Emitiendo factura">Emitir factura</button>
+                <button type="button" class="btn fs-btn fs-btn-primary fs-btn-md dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Más opciones"></button>
+                <ul class="dropdown-menu dropdown-menu-end fs-dropdown-menu">
+                  <li><button class="dropdown-item fs-dropdown-item" type="button" data-toast="Guardada como borrador"><i class="bi bi-file-earmark me-2"></i>Guardar borrador</button></li>
+                  <li><button class="dropdown-item fs-dropdown-item" type="button" data-toast="Enviada por correo"><i class="bi bi-envelope me-2"></i>Emitir y enviar</button></li>
+                </ul>
+              </div>
+
+              <!-- Icon Buttons -->
+              <div class="d-flex gap-2">
+                <button type="button" class="btn fs-btn-icon" aria-label="Editar" title="Editar"><i class="bi bi-pencil"></i></button>
+                <button type="button" class="btn fs-btn-icon rounded-circle" aria-label="Descargar" title="Descargar"><i class="bi bi-download"></i></button>
+                <button type="button" class="btn fs-btn-icon position-relative" aria-label="Alertas" title="Alertas"><i class="bi bi-bell"></i><span class="fs-notif-dot"></span></button>
+              </div>
+
+              <!-- Dropdown Menu de acciones -->
+              <div class="dropdown">
+                <button type="button" class="btn fs-nav-dd-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical me-1"></i>Acciones
+                </button>
+                <ul class="dropdown-menu fs-dropdown-menu">
+                  <li><button class="dropdown-item fs-dropdown-item" type="button" data-toast="Duplicando registro"><i class="bi bi-copy me-2"></i>Duplicar</button></li>
+                  <li><button class="dropdown-item fs-dropdown-item" type="button" data-toast="Exportando PDF"><i class="bi bi-filetype-pdf me-2"></i>Descargar PDF</button></li>
+                  <li><hr class="dropdown-divider fs-dropdown-divider" /></li>
+                  <li><button class="dropdown-item fs-dropdown-item" type="button" data-toast="Registro archivado"><i class="bi bi-archive me-2"></i>Archivar</button></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             7. FEEDBACK, ALERTAS Y SUPERPOSICIONES
+        ============================================================ -->
+        <section class="fs-doc-section" id="sec-feedback">
+          <div class="fs-doc-section-header">
+            <div>
+              <div class="fs-doc-eyebrow">07 · Categoría</div>
+              <h2 class="fs-doc-section-title">Feedback, alertas y superposiciones</h2>
+              <p class="fs-doc-section-desc">Banners inline, toasts, modal, drawer/slide-over, badges, tooltips y popovers.</p>
+            </div>
+          </div>
+
+          <!-- Inline Alerts -->
+          <article class="fs-doc-card" data-keywords="inline alert banner alerta notificacion mensaje">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Inline alert / Banner <span class="fs-doc-tag">.fs-alert</span></h3>
+                <p class="fs-doc-card-desc">Cuatro niveles de énfasis usando únicamente alto contraste monocromático.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview d-flex flex-column gap-2">
+              <div class="fs-alert" role="alert">
+                <i class="bi bi-info-circle fs-5"></i>
+                <div><div class="fs-alert-title">Actualización disponible</div><div class="fs-alert-muted">Tu resumen fiscal de diciembre está listo para revisión.</div></div>
+              </div>
+              <div class="fs-alert fs-alert-accent" role="alert">
+                <i class="bi bi-check2-circle fs-5"></i>
+                <div><div class="fs-alert-title">Sincronización completada</div><div class="fs-alert-muted">Todos los precios se actualizaron en las 3 sucursales.</div></div>
+              </div>
+              <div class="fs-alert fs-alert-dashed" role="alert">
+                <i class="bi bi-exclamation-triangle fs-5"></i>
+                <div><div class="fs-alert-title">Stock crítico detectado</div><div class="fs-alert-muted">14 productos se encuentran por debajo del mínimo configurado.</div></div>
+              </div>
+              <div class="fs-alert fs-alert-solid" role="alert">
+                <i class="bi bi-shield-lock fs-5"></i>
+                <div><div class="fs-alert-title">Cierre de caja pendiente</div><div class="fs-alert-muted">Realiza el arqueo del turno vespertino antes de cerrar sesión.</div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Badges / Status pills -->
+          <article class="fs-doc-card" data-keywords="badge pill status estado etiqueta">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Badge / Status pill <span class="fs-doc-tag">.fs-status-badge</span></h3>
+                <p class="fs-doc-card-desc">Etiquetas con punto indicador y variantes sólidas, suaves y contorno.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview d-flex flex-wrap align-items-center gap-2">
+              <span class="fs-status-badge fs-badge-high">Pagada</span>
+              <span class="fs-status-badge fs-badge-mid">Pendiente</span>
+              <span class="fs-status-badge fs-badge-low">Borrador</span>
+              <span class="fs-pill-solid">Pro</span>
+              <span class="fs-pill-soft"><i class="bi bi-check2"></i>Verificado</span>
+              <span class="fs-pill-outline">v2.4</span>
+            </div>
+          </article>
+
+          <!-- Toast, Modal, Drawer, Tooltip, Popover -->
+          <article class="fs-doc-card" data-keywords="toast snackbar modal dialog drawer slide-over tooltip popover">
+            <div class="fs-doc-card-head">
+              <div>
+                <h3 class="fs-doc-card-title">Toast, Modal, Drawer, Tooltip &amp; Popover</h3>
+                <p class="fs-doc-card-desc">Dispara cada superposición en vivo para probar su comportamiento claro/oscuro.</p>
+              </div>
+              <div class="fs-doc-actions"></div>
+            </div>
+            <div class="fs-doc-preview d-flex flex-wrap align-items-center gap-2">
+              <button type="button" class="btn fs-btn fs-btn-primary fs-btn-sm" data-toast="Factura #1052 emitida con éxito" data-toast-icon="bi-check2-circle">
+                <i class="bi bi-bell me-1"></i>Lanzar Toast
+              </button>
+              <button type="button" class="btn fs-btn fs-btn-outline fs-btn-sm" data-bs-toggle="modal" data-bs-target="#demoModal">
+                <i class="bi bi-window me-1"></i>Abrir Modal
+              </button>
+              <button type="button" class="btn fs-btn fs-btn-outline fs-btn-sm" data-bs-toggle="offcanvas" data-bs-target="#demoDrawer">
+                <i class="bi bi-layout-sidebar-reverse me-1"></i>Abrir Drawer
+              </button>
+              <button type="button" class="btn fs-btn fs-btn-ghost fs-btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Ejemplo de tooltip monocromático">
+                <i class="bi bi-info-circle me-1"></i>Hover Tooltip
+              </button>
+              <button type="button" class="btn fs-btn fs-btn-ghost fs-btn-sm" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="Resumen rápido" data-bs-content="Última sincronización realizada hace 2 minutos en Sucursal Principal.">
+                <i class="bi bi-chat-square-dots me-1"></i>Click Popover
+              </button>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Demo Modal -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content fs-modal-content">
+        <div class="modal-header fs-modal-header">
+          <h5 class="modal-title fw-bold fs-6" id="demoModalLabel">Confirmar emisión de factura</h5>
+          <button type="button" class="btn-close fs-close-adaptive" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body small" style="color: var(--fs-text-secondary);">
+          ¿Deseas emitir la factura <strong style="color: var(--fs-text);">#FAC-1053</strong> por un total de <strong style="color: var(--fs-text);">$1,240.00</strong> para Tienda Norte?
+        </div>
+        <div class="modal-footer fs-modal-footer">
+          <button type="button" class="btn fs-btn fs-btn-outline fs-btn-sm" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn fs-btn fs-btn-primary fs-btn-sm" data-bs-dismiss="modal" data-toast="Factura #FAC-1053 emitida">Confirmar y emitir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Drawer / Slide-over (Bootstrap Offcanvas) -->
+  <div class="offcanvas offcanvas-end fs-offcanvas" tabindex="-1" id="demoDrawer" aria-labelledby="demoDrawerLabel">
+    <div class="offcanvas-header fs-offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold fs-6" id="demoDrawerLabel">Detalles de factura</h5>
+      <button type="button" class="btn-close fs-close-adaptive" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-3">
+      <div>
+        <div class="text-muted small">Cliente</div>
+        <div class="fw-semibold">Tienda Norte S.A.</div>
+      </div>
+      <div>
+        <div class="text-muted small">Estado</div>
+        <span class="fs-status-badge fs-badge-high mt-1">Pagada</span>
+      </div>
+      <div class="border-top fs-border-color pt-3">
+        <div class="d-flex justify-content-between small mb-1"><span class="text-muted">Subtotal</span><span>$1,068.97</span></div>
+        <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Impuesto (16%)</span><span>$171.03</span></div>
+        <div class="d-flex justify-content-between fw-bold"><span>Total</span><span>$1,240.00</span></div>
+      </div>
+      <div class="mt-auto d-grid gap-2">
+        <button type="button" class="btn fs-btn fs-btn-primary fs-btn-sm" data-bs-dismiss="offcanvas" data-toast="Descargando PDF">Descargar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="dashToast" class="toast fs-toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i id="dashToastIcon" class="bi bi-check2-circle"></i>
+          <span id="dashToastText">Acción ejecutada</span>
+        </div>
+        <button type="button" class="btn-close me-2 m-auto fs-toast-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Shared Dashboard & Component Library Interactions -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
