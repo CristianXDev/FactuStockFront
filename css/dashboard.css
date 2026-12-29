@@ -1374,7 +1374,15 @@
   }
 
   .fs-dash-navbar {
-    padding: 8px 6px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 1025;
+    padding: 10px 10px 12px;
+    margin: -8px -8px 12px;
+    background-color: var(--fs-nav-bg-scrolled);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--fs-border);
   }
 
   .fs-dash-title {
